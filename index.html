@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía del canal centralizado · Niko Energy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #ebfd06;
+    --yellow-soft: #fdffd6;
+    --black: #0a0a0a;
+    --grey-50: #fafafa;
+    --grey-100: #f3f3f3;
+    --grey-150: #e9e9e9;
+    --grey-200: #e0e0e0;
+    --grey-400: #999;
+    --grey-500: #777;
+    --grey-600: #555;
+    --grey-700: #333;
+    --red-500: #c62828;
+    --red-50: #ffe8e8;
+    --green-500: #2e7d32;
+    --green-50: #e8f6ec;
+    --blue-500: #1565c0;
+    --blue-50: #e3f0fb;
+    --wa-bg: #e5ddd5;
+    --wa-bubble: #ffffff;
+    --wa-link: #027eb5;
+    --sidebar-w: 280px;
+    --content-max: 880px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    color: var(--grey-700);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, kbd, .mono {
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+
+  /* ============ LAYOUT ============ */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--black);
+    color: #fff;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    padding: 28px 22px 32px 28px;
+    border-right: 1px solid var(--black);
+  }
+  .content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 0;
+  }
+  .container {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 60px 60px 100px 60px;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sb-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .sb-logo img {
+    height: 28px;
+    width: auto;
+    filter: invert(1);
+  }
+  .sb-logo .wordmark {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .sb-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 24px;
+  }
+  .sb-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .sb-nav { display: flex; flex-direction: column; gap: 2px; }
+  .sb-nav a {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 10px;
+    border-radius: 6px;
+    line-height: 1.35;
+    transition: background 0.1s, color 0.1s;
+  }
+  .sb-nav a:hover {
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+  }
+  .sb-nav a .num {
+    color: var(--yellow);
+    font-weight: 700;
+    margin-right: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .sb-foot {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .sb-foot a {
+    color: var(--yellow);
+    text-decoration: none;
+  }
+
+  /* ============ TYPO ============ */
+  h1.page-title {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--black);
+    margin-bottom: 14px;
+  }
+  .page-sub {
+    font-size: 19px;
+    color: var(--grey-600);
+    line-height: 1.5;
+    margin-bottom: 40px;
+    max-width: 700px;
+  }
+  h2.sec {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--black);
+    margin-top: 80px;
+    margin-bottom: 16px;
+    scroll-margin-top: 20px;
+    padding-top: 8px;
+  }
+  h2.sec .num {
+    color: var(--grey-400);
+    font-weight: 700;
+    margin-right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+  }
+  h3.sub {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    margin-top: 40px;
+    margin-bottom: 10px;
+    scroll-margin-top: 20px;
+  }
+  h4.minisub {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+    margin-top: 20px;
+    margin-bottom: 6px;
+  }
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  ul li, ol li { margin-bottom: 6px; line-height: 1.55; }
+  ul.tight li, ol.tight li { margin-bottom: 2px; }
+  strong, b { color: var(--black); font-weight: 700; }
+
+  /* Inline elements */
+  code {
+    background: var(--grey-100);
+    color: #b00040;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-weight: 500;
+    border: 1px solid var(--grey-200);
+  }
+  kbd {
+    background: #fff;
+    border: 1px solid var(--grey-200);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--grey-700);
+  }
+  .btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #fff;
+    color: var(--grey-700);
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid var(--grey-200);
+    white-space: nowrap;
+  }
+  .btn-label .es {
+    color: var(--grey-500);
+    font-weight: 500;
+  }
+  .btn-label .es::before { content: " · "; }
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .pill.muted { background: var(--grey-100); color: var(--grey-600); }
+  .pill.blue { background: var(--blue-50); color: var(--blue-500); }
+  .pill.red { background: var(--red-50); color: var(--red-500); }
+  .pill.green { background: var(--green-50); color: var(--green-500); }
+
+  /* Hero block */
+  .hero {
+    background: var(--yellow);
+    border-radius: 24px;
+    padding: 48px 52px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 50%;
+    top: -80px;
+    right: -60px;
+  }
+  .hero .eyebrow-tag {
+    display: inline-block;
+    background: var(--black);
+    color: var(--yellow);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 50px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.0;
+    color: var(--black);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero p {
+    font-size: 17px;
+    color: #1a1a1a;
+    max-width: 540px;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Callouts */
+  .callout {
+    display: flex;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 16px 0;
+    align-items: flex-start;
+  }
+  .callout .ic {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .callout .body { flex: 1; font-size: 14.5px; line-height: 1.55; }
+  .callout .body p { margin-bottom: 8px; }
+  .callout .body p:last-child { margin-bottom: 0; }
+
+  .callout.info { background: var(--blue-50); }
+  .callout.info .ic { background: var(--blue-500); color: #fff; }
+  .callout.warn { background: #fff7d6; border-left: 3px solid var(--yellow); }
+  .callout.warn .ic { background: var(--black); color: var(--yellow); }
+  .callout.danger { background: var(--red-50); border-left: 3px solid var(--red-500); }
+  .callout.danger .ic { background: var(--red-500); color: #fff; }
+  .callout.success { background: var(--green-50); border-left: 3px solid var(--green-500); }
+  .callout.success .ic { background: var(--green-500); color: #fff; }
+
+  /* Definition table-style */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  table th, table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--grey-150);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  table th {
+    background: var(--black);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  table tbody tr:last-child td { border-bottom: none; }
+  table tbody tr:hover { background: var(--grey-50); }
+  table th:first-child { border-top-left-radius: 8px; }
+  table th:last-child { border-top-right-radius: 8px; }
+
+  /* Steps */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 14px 18px 14px 56px;
+    background: var(--grey-50);
+    border-radius: 12px;
+    border: 1px solid var(--grey-150);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 30px;
+    height: 30px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* State cards (pending / open / resolved) — neutros */
+  .states {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .state-card {
+    background: #fff;
+    border: 1px solid var(--grey-200);
+    border-left: 4px solid var(--grey-400);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .state-card .name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+  .state-card .name .es {
+    color: var(--grey-500);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .state-card .name .es::before { content: " · "; }
+  .state-card .who {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--grey-700);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .state-card .desc {
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* WhatsApp mockup */
+  .wa-mockup {
+    background: var(--wa-bg);
+    border-radius: 14px;
+    padding: 14px 11px;
+    margin: 14px 0;
+    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 18px 18px;
+    max-width: 360px;
+  }
+  .wa-bubble {
+    background: var(--wa-bubble);
+    border-radius: 8px;
+    border-top-left-radius: 0;
+    padding: 8px 11px 22px 11px;
+    max-width: 100%;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #111b21;
+    position: relative;
+    white-space: pre-line;
+    margin-bottom: 4px;
+  }
+  .wa-bubble:first-child { margin-top: 0; }
+  .wa-bubble .head-bold {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 14px;
+    display: block;
+  }
+  .wa-bubble .footer-grey {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #667781;
+    display: block;
+  }
+  .wa-bubble .time {
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+    font-size: 10px;
+    color: #667781;
+  }
+  .wa-bubble .var {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 0 4px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .wa-buttons {
+    background: var(--wa-bubble);
+    border-radius: 8px;
+    border-top-left-radius: 0;
+    overflow: hidden;
+    margin-top: -2px;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+    margin-bottom: 4px;
+  }
+  .wa-btn {
+    padding: 9px 0;
+    text-align: center;
+    color: var(--wa-link);
+    font-size: 13px;
+    font-weight: 500;
+    border-top: 1px solid #e9edef;
+  }
+  .wa-btn:first-child { border-top: none; }
+  .wa-btn::before {
+    content: '↗ ';
+    font-weight: 700;
+    margin-right: 2px;
+    font-size: 0.85em;
+  }
+
+  /* Template cards */
+  .tpl-card {
+    background: #fff;
+    border: 1px solid var(--grey-150);
+    border-radius: 16px;
+    margin: 24px 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .tpl-info {
+    padding: 24px 26px;
+    border-right: 1px solid var(--grey-150);
+  }
+  .tpl-preview {
+    padding: 18px 18px;
+    background: var(--grey-50);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .tpl-info .tags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tpl-info .name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+    word-break: break-all;
+  }
+  .tpl-info .purpose {
+    font-size: 14.5px;
+    color: var(--grey-700);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .tpl-info .vars-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey-500);
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+  .tpl-info .vars-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  .tpl-info .vars-list li {
+    font-size: 13px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--grey-150);
+    line-height: 1.4;
+  }
+  .tpl-info .vars-list li:last-child { border-bottom: none; }
+  .tpl-info .vars-list code {
+    margin-right: 6px;
+    font-size: 11.5px;
+  }
+  .tpl-info .when {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--yellow-soft);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .tpl-info .when b { color: var(--black); }
+
+  /* Sections divider */
+  .sec-intro {
+    background: var(--grey-50);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--grey-700);
+    border-left: 4px solid var(--yellow);
+  }
+  .sec-intro b { color: var(--black); }
+
+  /* Two-col layouts */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 16px 0;
+  }
+
+  /* Inbound scenarios */
+  .scenario-card {
+    background: #fff;
+    border: 1.5px solid var(--grey-150);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .scenario-card.scA { border-left: 6px solid var(--grey-400); }
+  .scenario-card.scB { border-left: 6px solid #f7c948; background: #fffbeb; }
+  .scenario-card.scC { border-left: 6px solid var(--red-500); background: var(--red-50); }
+  .scenario-card .sc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .scenario-card .sc-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+  .scenario-card .urgency {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 100px;
+  }
+  .scenario-card.scA .urgency { background: var(--grey-200); color: var(--grey-600); }
+  .scenario-card.scB .urgency { background: var(--yellow); color: var(--black); }
+  .scenario-card.scC .urgency { background: var(--red-500); color: #fff; }
+  .scenario-card .sc-body { font-size: 14.5px; line-height: 1.55; }
+  .scenario-card .sc-details {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 4px 14px;
+    margin-top: 6px;
+    font-size: 13.5px;
+  }
+  .scenario-card .sc-details dt {
+    font-weight: 700;
+    color: var(--grey-600);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .scenario-card .sc-details dd {
+    color: var(--grey-700);
+    margin-left: 0;
+    line-height: 1.5;
+  }
+
+  /* TOC small spacers */
+  .sec-anchor { height: 0; visibility: hidden; }
+
+  /* ============ Chatwoot conversation mockup ============ */
+  .cw-mockup {
+    background: #fff;
+    border: 1px solid var(--grey-200);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 14px 0;
+    max-width: 620px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .cw-header {
+    background: #fff;
+    border-bottom: 1px solid var(--grey-150);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cw-customer { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .cw-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--black);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .cw-id-wrap { min-width: 0; }
+  .cw-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.15;
+  }
+  .cw-meta {
+    font-size: 11px;
+    color: var(--grey-500);
+    line-height: 1.2;
+  }
+  .cw-state {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cw-state.pending { background: #fff; color: #92400e; border: 1px solid #fde68a; }
+  .cw-state.open { background: #fff; color: #065f46; border: 1px solid #a7f3d0; }
+  .cw-state.resolved { background: #fff; color: #4b5563; border: 1px solid var(--grey-200); }
+  .cw-assignee {
+    font-size: 11px;
+    color: var(--grey-600);
+    margin-top: 2px;
+  }
+  .cw-assignee b { color: var(--black); }
+
+  .cw-body {
+    padding: 14px 16px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cw-msg {
+    max-width: 80%;
+    padding: 8px 11px 6px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: pre-line;
+  }
+  .cw-msg.in {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid var(--grey-200);
+    border-bottom-left-radius: 3px;
+    color: var(--grey-700);
+  }
+  .cw-msg.out {
+    align-self: flex-end;
+    background: #e6f0fa;
+    border-bottom-right-radius: 3px;
+    color: #0f3a5f;
+  }
+  .cw-msg .time {
+    font-size: 10px;
+    color: var(--grey-400);
+    margin-top: 3px;
+    text-align: right;
+    display: block;
+  }
+  .cw-private-note {
+    align-self: stretch;
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #78350f;
+    white-space: pre-line;
+    margin: 4px 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cw-private-note .pn-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: #92400e;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Manrope', sans-serif;
+  }
+  .cw-system {
+    align-self: center;
+    font-size: 11px;
+    color: var(--grey-500);
+    padding: 3px 12px;
+    background: var(--grey-100);
+    border-radius: 100px;
+  }
+  .cw-result {
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid var(--grey-150);
+    font-size: 12.5px;
+    color: var(--grey-700);
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .cw-result .ic {
+    font-weight: 800;
+    color: var(--black);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .cw-result code { font-size: 11.5px; }
+
+  /* ============ Screenshot figures ============ */
+  figure.shot {
+    margin: 14px 0 22px 0;
+    border: 1px solid var(--grey-200);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--grey-50);
+  }
+  figure.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figure.shot figcaption {
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--grey-600);
+    background: #fff;
+    border-top: 1px solid var(--grey-150);
+    line-height: 1.4;
+  }
+  figure.shot figcaption b { color: var(--black); }
+  figure.shot .missing {
+    padding: 16px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--grey-500);
+    background: var(--grey-50);
+    display: none;
+    line-height: 1.4;
+  }
+  figure.shot .missing b {
+    color: var(--grey-700);
+    font-size: 11.5px;
+    margin-right: 6px;
+  }
+  figure.shot .missing b::before {
+    content: '⊘ ';
+    color: var(--grey-400);
+    font-weight: 700;
+  }
+  figure.shot .missing b::after { content: ' · '; color: var(--grey-300); }
+
+  /* Print */
+  @media print {
+    .sidebar { display: none; }
+    .content { margin-left: 0; }
+    .container { padding: 30px 30px 60px 30px; max-width: 100%; }
+    h2.sec { page-break-before: always; }
+    h2.sec:first-of-type { page-break-before: avoid; }
+    body { font-size: 12px; }
+    h1.page-title { font-size: 36px; }
+    h2.sec { font-size: 24px; margin-top: 30px; }
+    h3.sub { font-size: 18px; margin-top: 22px; }
+    .wa-mockup { max-width: 280px; }
+    .tpl-card { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content { margin-left: 0; }
+    .container { padding: 32px 24px 60px 24px; }
+    .states, .two-col { grid-template-columns: 1fr; }
+    .tpl-card { grid-template-columns: 1fr; }
+    .tpl-info { border-right: none; border-bottom: 1px solid var(--grey-150); }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <img src="niko-logo.png" alt="Niko">
+    <span class="wordmark">Niko</span>
+  </div>
+  <div class="sb-eyebrow">Guía del agente</div>
+  <div class="sb-title">Canal centralizado de WhatsApp</div>
+
+  <div class="sb-nav">
+    <a href="#sec-1"><span class="num">01</span>El sistema en 1 minuto</a>
+    <a href="#sec-2"><span class="num">02</span>Tus 3 escenarios cotidianos</a>
+    <a href="#sec-3"><span class="num">03</span>Chatwoot</a>
+    <a href="#sec-4"><span class="num">04</span>Slack</a>
+    <a href="#sec-5"><span class="num">05</span>NocoDB</a>
+    <a href="#sec-6"><span class="num">06</span>Mensajes reactivos</a>
+    <a href="#sec-7"><span class="num">07</span>Campañas masivas</a>
+    <a href="#sec-8"><span class="num">08</span>Outbound proactivo</a>
+    <a href="#sec-9"><span class="num">09</span>Flujo de ejemplo</a>
+    <a href="#sec-10"><span class="num">10</span>FAQs</a>
+    <a href="#sec-11"><span class="num">11</span>Contactos &amp; reglas</a>
+  </div>
+
+  <div class="sb-foot">
+    Última actualización: 2026-05-19<br>
+    Dueño: <a href="mailto:federico.velez@niko.mx">Federico Velez</a>
+  </div>
+</nav>
+
+<!-- ============ CONTENT ============ -->
+<main class="content">
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow-tag">Guía operativa para agentes</div>
+    <h1>Cómo atender clientes por el canal centralizado de WhatsApp</h1>
+    <p>Para todo el equipo que opera el canal: Customer Success, cobranzas, y cualquier futuro agente. Cubre Chatwoot, Slack, NocoDB, templates reactivos y campañas masivas.</p>
+  </div>
+
+  <p class="page-sub">
+    El cliente nos escribe por WhatsApp al <b>+52 56 2541 4783</b>. El bot (<b>Nikolas</b>) contesta primero y, según la consulta, te escala a ti o no. Esta guía explica qué hacer en cada escenario, cómo usar las 3 herramientas (Chatwoot, Slack, NocoDB), qué templates puedes enviar manualmente, y cómo lanzar una campaña masiva.
+  </p>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 1 — El sistema en 1 minuto -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-1"><span class="num">01</span>El sistema en 1 minuto</h2>
+
+  <p>Nikolas opera en <b>tres modos</b> que conviven en la misma infraestructura:</p>
+
+  <div class="two-col">
+    <div class="scenario-card scA">
+      <div class="sc-head"><span class="sc-title">Inbound</span><span class="urgency">El cliente escribe primero</span></div>
+      <div class="sc-body">El cliente manda mensaje. Nikolas responde FAQs (consulta de fechas, status de interconexión, monitor offline), o te escala si hace falta humano.</div>
+    </div>
+    <div class="scenario-card scA">
+      <div class="sc-head"><span class="sc-title">Outbound proactivo</span><span class="urgency">El bot escribe primero</span></div>
+      <div class="sc-body">Cuando pasa un evento en HubSpot (Closed Won, VTD agendada, fecha de instalación, comisionamiento, etc.) el bot le escribe al cliente automáticamente. <b>Tú no operas esto manualmente</b>. Solo necesitas saber qué mensajes recibe el cliente para no duplicar.</div>
+    </div>
+  </div>
+  <div class="scenario-card scA" style="margin-top:0">
+    <div class="sc-head"><span class="sc-title">Outbound reactivo · tú lo operas</span><span class="urgency">Tú escribes primero, manual</span></div>
+    <div class="sc-body">Cuando necesitas retomar contacto con un cliente y la ventana de 24h de WhatsApp ya expiró, mandas un <b>template aprobado</b> desde Chatwoot. También entras aquí cuando lanzas una <b>campaña masiva</b>.</div>
+  </div>
+
+  <div class="callout info">
+    <div class="ic">i</div>
+    <div class="body">
+      <p>Estos 3 modos se coordinan automáticamente. Lo único que tú decides es: <b>cuándo escribir al cliente manual</b> (mensaje libre dentro de 24h, template fuera de 24h, o campaña masiva).</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Las 3 herramientas con las que trabajas</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Herramienta</th>
+        <th>Para qué la usas</th>
+        <th>Frecuencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Chatwoot</b></td>
+        <td>Chatear con el cliente. Es la interfaz principal. Donde vives el día a día.</td>
+        <td>Todo el día</td>
+      </tr>
+      <tr>
+        <td><b>Slack</b></td>
+        <td>Recibir alertas en tiempo real cuando hay caso nuevo. Coordinar con otras áreas.</td>
+        <td>Todo el día (notificaciones activas)</td>
+      </tr>
+      <tr>
+        <td><b>NocoDB</b></td>
+        <td>El sistema oficial de tickets. Si un caso no está en NocoDB, no existe para el equipo.</td>
+        <td>Cada vez que abres / actualizas / cierras un caso</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 2 — Tus 3 escenarios cotidianos -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-2"><span class="num">02</span>Tus 3 escenarios cotidianos (inbound)</h2>
+
+  <p>Cuando el cliente escribe primero, pueden pasar 3 cosas. Identificar cuál de las 3 es te dice <b>qué urgencia tiene</b> y <b>qué hacer</b>.</p>
+
+  <div class="scenario-card scA">
+    <div class="sc-head">
+      <span class="sc-title">A · El bot resuelve solo</span>
+      <span class="urgency">No haces nada</span>
+    </div>
+    <p class="sc-body">El cliente preguntó algo simple (FAQ, SOP educativo) y Nikolas lo resolvió con la base de conocimiento. Cuando el cliente dijo "gracias, nada más", el bot cerró la conversación automático.</p>
+    <dl class="sc-details">
+      <dt>Conversación Chatwoot</dt><dd><b>Resolved / Resuelto</b> (cerrada automática)</dd>
+      <dt>Ticket NocoDB</dt><dd>Estado <code>Atendido por bot</code> (queda solo de log, sin seguimiento)</dd>
+      <dt>Alerta Slack</dt><dd>No llega</dd>
+      <dt>Tu urgencia</dt><dd>Ninguna</dd>
+    </dl>
+  </div>
+
+  <div class="scenario-card scB">
+    <div class="sc-head">
+      <span class="sc-title">B · Bot crea ticket de seguimiento</span>
+      <span class="urgency">Responder en ≤24h hábiles</span>
+    </div>
+    <p class="sc-body">El cliente reportó algo que requiere revisión del equipo pero <b>no es urgente</b>. El bot recopiló datos y le dijo: <i>"Ya registré tu caso. El equipo lo va a revisar y te contactamos en 24 horas hábiles"</i>. Ejemplos típicos: monitor offline, solicitud de análisis de producción, status de interconexión sin datos en sistema.</p>
+    <dl class="sc-details">
+      <dt>Conversación Chatwoot</dt><dd><b>Open / Abierto</b> asignada a ti</dd>
+      <dt>Ticket NocoDB</dt><dd>Estado <code>Atendido por bot</code> (requiere tu seguimiento)</dd>
+      <dt>Alerta Slack</dt><dd>Sí, con el icono 🎫 y el <b>Caso #</b></dd>
+      <dt>Tu urgencia</dt><dd>Responder en Chatwoot dentro de 24h hábiles</dd>
+    </dl>
+  </div>
+
+  <div class="scenario-card scC">
+    <div class="sc-head">
+      <span class="sc-title">C · Bot escala en vivo</span>
+      <span class="urgency">Responder ahora (≤15 min)</span>
+    </div>
+    <p class="sc-body">El cliente necesita hablar con humano <b>ahora</b>. Ejemplos: emergencia eléctrica, cliente muy molesto, solicitud de cancelación, cliente pide explícitamente persona. Nikolas le dijo: <i>"Voy a comunicarte con un compañero del equipo, un momento por favor"</i>.</p>
+    <dl class="sc-details">
+      <dt>Conversación Chatwoot</dt><dd><b>Open / Abierto</b> asignada a ti</dd>
+      <dt>Ticket NocoDB</dt><dd>Estado <code>Atendido por CS</code></dd>
+      <dt>Alerta Slack</dt><dd>Sí, con icono 🚨 y <b>@mención</b> directa</dd>
+      <dt>Tu urgencia</dt><dd>El cliente está en WhatsApp esperándote en tiempo real. Responder en menos de 15 min en horario laboral.</dd>
+    </dl>
+  </div>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>La diferencia clave entre B y C es la urgencia, no el estado de la conversación.</b> En ambos casos la conversación pasa a <b>open / abierto</b> y te queda asignada. La diferencia está en qué le dijo el bot al cliente (mensaje de transición vs aviso de 24h) y por lo tanto cuánto tiempo tienes para responder.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-2-sim">Cómo se ven los 3 escenarios en Chatwoot</h3>
+  <p>Estos son los 3 escenarios simulados con una conversación de ejemplo. Así se vería en tu Chatwoot.</p>
+
+  <!-- ESCENARIO A -->
+  <h4 class="minisub">A · El bot resuelve solo</h4>
+  <div class="cw-mockup">
+    <div class="cw-header">
+      <div class="cw-customer">
+        <div class="cw-avatar">F</div>
+        <div class="cw-id-wrap">
+          <div class="cw-name">Federico Velez</div>
+          <div class="cw-meta">#381 · Niko Energy Soporte WhatsApp</div>
+        </div>
+      </div>
+      <span class="cw-state resolved">Resolved · Resuelto</span>
+    </div>
+    <div class="cw-body">
+      <div class="cw-msg in">Hola, cuánto dura una instalación normal de Niko?<span class="time">14:02</span></div>
+      <div class="cw-msg out">Hola Federico! Una instalación residencial típica toma entre 8 y 10 horas en un solo día. El equipo llega temprano y se va con el sistema montado.
+
+Hay algo más en lo que te pueda ayudar?<span class="time">14:02</span></div>
+      <div class="cw-msg in">no, gracias<span class="time">14:03</span></div>
+      <div class="cw-msg out">Perfecto, que tengas un excelente día.<span class="time">14:03</span></div>
+      <div class="cw-system">El estado de la conversación cambió a Resuelto</div>
+    </div>
+    <div class="cw-result">
+      <span class="ic">→</span>
+      <div><b>Nadie fue alertado en Slack.</b> Ticket NocoDB: <code>Atendido por bot</code> (queda de log, sin seguimiento). No hay nada que hacer.</div>
+    </div>
+  </div>
+
+  <!-- ESCENARIO B -->
+  <h4 class="minisub">B · Bot crea ticket de seguimiento</h4>
+  <div class="cw-mockup">
+    <div class="cw-header">
+      <div class="cw-customer">
+        <div class="cw-avatar">F</div>
+        <div class="cw-id-wrap">
+          <div class="cw-name">Federico Velez</div>
+          <div class="cw-meta">#382 · Niko Energy Soporte WhatsApp · <b>Asignado a Luisen Moro</b></div>
+        </div>
+      </div>
+      <span class="cw-state open">Open · Abierto</span>
+    </div>
+    <div class="cw-body">
+      <div class="cw-msg in">Mi monitor lleva 3 días sin señal<span class="time">10:14</span></div>
+      <div class="cw-msg out">Hola Federico. Entiendo que tu monitor no tiene señal.
+
+Voy a crear un ticket para que el equipo técnico revise el estado de tu SIM. Te contactamos en un plazo máximo de 24 horas hábiles.<span class="time">10:14</span></div>
+      <div class="cw-system">El estado de la conversación cambió a Abierto · Asignado a Luisen Moro</div>
+      <div class="cw-private-note"><span class="pn-label">🔒 Nota privada (solo equipo)</span>Cliente: Federico Velez
+Deal: Eliel test 2
+Deal ID: 34798020364
+Tipo: monitor offline
+Caso #: 326
+Estado: Atendido por bot — revisar NocoDB
+Nota: Cliente reporta monitor offline hace 3 días. Sistema con SIM. Requiere revisión técnica.</div>
+    </div>
+    <div class="cw-result">
+      <span class="ic">🎫</span>
+      <div><b>Slack:</b> alerta tipo 🎫 a Luisen en el canal del deal. <b>NocoDB:</b> ticket <code>Atendido por bot</code> requiere seguimiento. <b>Tu acción:</b> responder al cliente en ≤24h hábiles.</div>
+    </div>
+  </div>
+
+  <!-- ESCENARIO C -->
+  <h4 class="minisub">C · Bot escala en vivo</h4>
+  <div class="cw-mockup">
+    <div class="cw-header">
+      <div class="cw-customer">
+        <div class="cw-avatar">F</div>
+        <div class="cw-id-wrap">
+          <div class="cw-name">Federico Velez</div>
+          <div class="cw-meta">#383 · Niko Energy Soporte WhatsApp · <b>Asignado a Luisen Moro</b></div>
+        </div>
+      </div>
+      <span class="cw-state open">Open · Abierto</span>
+    </div>
+    <div class="cw-body">
+      <div class="cw-msg in">Quiero cancelar mi contrato hoy mismo. Esto no funciona.<span class="time">16:48</span></div>
+      <div class="cw-msg out">Federico, te entiendo. Te voy a comunicar con un compañero del equipo para que te ayude con esto, un momento por favor.<span class="time">16:48</span></div>
+      <div class="cw-system">El estado de la conversación cambió a Abierto · Asignado a Luisen Moro</div>
+      <div class="cw-private-note"><span class="pn-label">🚨 Nota privada (solo equipo)</span>Cliente: Federico Velez
+Deal: Eliel test 2
+Deal ID: 34798020364
+Tipo: cancelación
+Caso #: 327
+Estado: Atendido por CS — escalado urgente, responder en Chatwoot
+Nota: Cliente molesto solicita cancelación inmediata del contrato. Reporta que el sistema no funciona. Requiere atención humana ya.</div>
+    </div>
+    <div class="cw-result">
+      <span class="ic">🚨</span>
+      <div><b>Slack:</b> alerta tipo 🚨 a Luisen con @mención. <b>NocoDB:</b> ticket <code>Atendido por CS</code>. <b>Tu acción:</b> responder al cliente en Chatwoot en <b>≤15 min</b>. El cliente te está esperando ahora.</div>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 3 — Chatwoot -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-3"><span class="num">03</span>Chatwoot</h2>
+
+  <p class="sec-intro">Chatwoot es donde vives el día. Es la interfaz que conecta tu navegador con WhatsApp del cliente. Esta sección cubre estados de conversación, cómo responder, cómo cerrar, y cómo configurar notificaciones para no perder casos.</p>
+
+  <h3 class="sub" id="sec-3-1">3.1 Cómo entrar</h3>
+  <ul>
+    <li><b>Web:</b> <a href="https://app.chatwoot.com" target="_blank">app.chatwoot.com</a> con tu correo <code>@niko.mx</code>.</li>
+    <li><b>Móvil:</b> descarga la app <b>Chatwoot</b> en iOS o Android. Funciona igual que la web.</li>
+    <li>Si no te crearon la cuenta, pídele a Federico que te agregue como <code>agent</code>.</li>
+  </ul>
+
+  <figure class="shot">
+    <img src="screenshots/00-inbox.png" alt="Chatwoot · Mi bandeja de entrada" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/00-inbox.png</b>Pantalla inicial al entrar a Chatwoot</div>
+    <figcaption>Pantalla de bienvenida: <b>Mi bandeja de entrada</b>. Acá llegan las notificaciones de las conversaciones suscritas. El menú lateral contiene todo lo demás.</figcaption>
+  </figure>
+
+  <h3 class="sub" id="sec-3-2">3.2 Navegación de Chatwoot</h3>
+
+  <p>La barra lateral izquierda agrupa todo lo que vas a usar:</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:180px">Sección</th><th>Para qué</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Mi bandeja de entrada</b></td><td>Notificaciones (menciones, asignaciones nuevas).</td></tr>
+      <tr><td><b>Conversaciones</b></td><td>El grueso del trabajo. Sub-secciones: Todas las conversaciones · Menciones · Participar · Desatendido.</td></tr>
+      <tr><td><b>Capitán</b></td><td>AI assistant de Chatwoot. No lo usamos hoy.</td></tr>
+      <tr><td><b>Contactos</b></td><td>Listado de todos los contactos. Útil para crear <b>labels</b> antes de una campaña masiva (ver la sección de Campañas masivas más abajo).</td></tr>
+      <tr><td><b>Informes</b></td><td>Métricas (CSAT, tiempos de respuesta, etc).</td></tr>
+      <tr><td><b>Campañas</b></td><td>Donde se crean las campañas masivas WhatsApp (ver la sección de Campañas masivas más abajo).</td></tr>
+      <tr><td><b>Centro de ayuda</b></td><td>Docs internas de Chatwoot. No relevante para Niko.</td></tr>
+      <tr><td><b>Ajustes</b></td><td>Configurar tu perfil, notificaciones, etc.</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="shot">
+    <img src="screenshots/01-conversaciones-filtros.png" alt="Vista de Conversaciones con filtros, carpetas y canales" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/01-conversaciones-filtros.png</b>Conversaciones desplegado con Carpetas y Canales</div>
+    <figcaption>Dentro de <b>Conversaciones</b> se despliegan: sub-vistas (Todas / Menciones / Participar / Desatendido), <b>Carpetas</b> personalizadas y <b>Canales</b> (inboxes).</figcaption>
+  </figure>
+
+  <h4 class="minisub">Los 3 tabs principales (dentro de Todas las conversaciones)</h4>
+  <p>Arriba de la lista hay 3 tabs que filtran lo que ves:</p>
+  <ul>
+    <li><span class="btn-label">Mías<span class="es">Mine</span></span> conversaciones asignadas a ti. <b>Tu filtro principal el 90% del tiempo.</b></li>
+    <li><span class="btn-label">Sin asignar<span class="es">Unassigned</span></span> conversaciones que el bot escaló pero no se asignaron a nadie. Si ves algo acá, tomalo.</li>
+    <li><span class="btn-label">Todos<span class="es">All</span></span> todas las del inbox. Solo úsalo si buscas algo específico.</li>
+  </ul>
+
+  <h4 class="minisub">Carpetas personalizadas (filtros guardados)</h4>
+  <p>Podés crear tus propias vistas filtradas para encontrar casos rápido. Ejemplos útiles: <i>"Mis casos urgentes"</i>, <i>"Casos APX abiertos"</i>, <i>"Cobranzas Sergio"</i>.</p>
+
+  <ol class="steps">
+    <li>En la lista de conversaciones, arriba a la derecha, click en el ícono de <b>filtro</b> (≡).</li>
+    <li>Se abre el modal <b>Filtrar conversaciones</b>. Elegí el atributo (Estado, Asignado, Etiqueta, Inbox, etc.), el operador (Igual a, Contiene, etc.) y el valor.</li>
+    <li>Click <span class="btn-label">Aplicar filtros<span class="es">Apply filters</span></span>. La lista ya se filtró.
+      <figure class="shot">
+        <img src="screenshots/02-crear-filtro.png" alt="Modal filtrar conversaciones" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/02-crear-filtro.png</b>Modal Filtrar conversaciones</div>
+        <figcaption>Modal de filtros. Podés combinar varios con "Añadir Filtro".</figcaption>
+      </figure>
+    </li>
+    <li>Si querés guardarlo como vista permanente, arriba a la derecha de la lista filtrada aparece el ícono <b>Guardar filtro</b>. Click → ponele un nombre → <span class="btn-label">Guardar filtro<span class="es">Save filter</span></span>. Aparece en la sección <b>Carpetas</b> del menú lateral.
+      <figure class="shot">
+        <img src="screenshots/03-guardar-filtro.png" alt="Guardar filtro como carpeta" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/03-guardar-filtro.png</b>Diálogo Guardar filtro</div>
+        <figcaption>Al guardar un filtro queda como una <b>Carpeta</b> accesible desde el menú lateral.</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <p>Las carpetas son personales — cada agente tiene las suyas. No interfieren con las de los demás.</p>
+
+  <figure class="shot">
+    <img src="screenshots/04-filtro-creadoy-guardado.png" alt="Filtro recién creado y guardado en sidebar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/04-filtro-creadoy-guardado.png</b>Filtro creado y aparecido en sidebar</div>
+    <figcaption>El filtro guardado aparece como <b>Carpeta</b> en el sidebar. Click ahí lo aplica directo sin tener que reconfigurarlo cada vez.</figcaption>
+  </figure>
+
+  <h3 class="sub" id="sec-3-3">3.3 Los 3 estados de una conversación</h3>
+  <p>Esta es la <b>regla de oro</b> de todo el sistema. Entender qué significa cada estado te evita el 90% de los problemas.</p>
+
+  <div class="states">
+    <div class="state-card pending">
+      <div class="name">Pending<span class="es">Pendiente</span></div>
+      <div class="who">El bot atiende</div>
+      <div class="desc">El bot (Nikolas) recibe los mensajes y responde solo. Si tú escribes acá, el cliente te lee pero el bot sigue respondiendo en paralelo y se pisan los mensajes. <b>No intervengas.</b></div>
+    </div>
+    <div class="state-card open">
+      <div class="name">Open<span class="es">Abierto</span></div>
+      <div class="who">Tú atiendes</div>
+      <div class="desc">El bot <b>NO responde</b> cuando está open. Es 100% tu responsabilidad contestar al cliente. Si tú no respondes, nadie lo hace.</div>
+    </div>
+    <div class="state-card resolved">
+      <div class="name">Resolved<span class="es">Resuelto</span></div>
+      <div class="who">Cerrada</div>
+      <div class="desc">No hay nada pendiente. Si el cliente escribe de nuevo, Chatwoot crea una conversación <b>nueva</b> en pending y el bot la recibe primero.</div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="ic">✕</div>
+    <div class="body">
+      <p><b>NUNCA</b> cambies una conversación de <b>open / abierto</b> a <b>pending / pendiente</b> manualmente (opción <span class="btn-label">Mark as pending<span class="es">Marcar como pendiente</span></span>). Si lo haces, el bot empieza a responder encima de lo que tú ya escribiste y el cliente recibe respuestas contradictorias. Si te equivocaste, avisa a Federico de inmediato.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">Cómo cambiar de estado</h4>
+  <p>Arriba a la derecha de cada conversación hay un botón grande. El <b>nombre del botón cambia según el estado actual</b> e indica la siguiente acción disponible.</p>
+
+  <figure class="shot">
+    <img src="screenshots/18-boton.png" alt="Botón superior derecho de la conversación" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/18-boton.png</b>Botón superior derecho de una conversación</div>
+    <figcaption>Esquina superior derecha de la conversación. En este caso muestra <b>Reabrir</b> porque la conv está en estado resuelto. Si estuviera abierta diría Resolver; si estuviera pendiente diría Abrir.</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Estado actual</th>
+        <th>Botón visible</th>
+        <th>Click pasa la conv a</th>
+        <th>Cuándo lo usás</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Pendiente</b></td>
+        <td><span class="btn-label">Abrir<span class="es">Open</span></span></td>
+        <td>Abierto</td>
+        <td>Tomar control de una conv que está con el bot, sin esperar a que el bot escale solo.</td>
+      </tr>
+      <tr>
+        <td><b>Abierto</b></td>
+        <td><span class="btn-label">Resolver<span class="es">Resolve</span></span></td>
+        <td>Resuelto</td>
+        <td>Cerrar el caso cuando ya terminaste con el cliente.</td>
+      </tr>
+      <tr>
+        <td><b>Resuelto</b></td>
+        <td><span class="btn-label">Reabrir<span class="es">Reopen</span></span></td>
+        <td>Abierto</td>
+        <td>Retomar una conv cerrada (tenés una actualización para el cliente, o vas a mandarle un template).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Al lado del botón hay una flechita ▾ con acciones secundarias: <span class="btn-label">Marcar como pendiente<span class="es">Mark as pending</span></span>, <span class="btn-label">Posponer<span class="es">Snooze</span></span>, <span class="btn-label">Enviar transcripción por email<span class="es">Send transcript via email</span></span>, etc.</p>
+
+  <h3 class="sub" id="sec-3-4">3.4 Cuándo Abrir vs Reabrir</h3>
+
+  <p>Los dos botones suenan parecido pero hacen cosas distintas. Acordate de cuál usar según el estado actual de la conversación:</p>
+
+  <h4 class="minisub">Usar Abrir (conv en Pendiente → Abierto)</h4>
+  <p>Cuando la conversación está actualmente con el <b>bot</b> y vos querés tomar el control manualmente, sin esperar a que el bot decida escalar. Casos típicos:</p>
+  <ul>
+    <li>Ves un caso en <b>Sin asignar / Unassigned</b> donde el cliente parece complicado y querés tomarlo vos antes que escale.</li>
+    <li>El bot está dando vueltas con el cliente y querés intervenir para destrabar.</li>
+    <li>Un compañero te pide tomar manualmente una conv que está pendiente.</li>
+  </ul>
+
+  <h4 class="minisub">Usar Reabrir (conv en Resuelto → Abierto)</h4>
+  <p>Cuando la conversación <b>ya estaba cerrada</b> y necesitas retomarla. Casos típicos:</p>
+  <ul>
+    <li>Cerraste el caso ayer, hoy APX te dio la actualización y necesitas avisarle al cliente.</li>
+    <li>Hubo problema en el cierre (el cliente no contestó CSAT pero sabes que necesita más ayuda).</li>
+    <li>Alguien del equipo te pidió retomar un caso viejo.</li>
+    <li>Querés mandarle un template a un cliente con una conv cerrada de antes (este es el caso más común — ver flujo en Mensajes reactivos más abajo).</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>Abrir y Reabrir NO reactivan la ventana de 24h de WhatsApp.</b> Si el último mensaje del cliente fue hace más de 24h, después de Abrir/Reabrir la barra de escribir va a estar bloqueada y solo podrás mandar un <b>template aprobado</b>. La ventana de 24h se reactiva únicamente cuando el cliente te responde (sea a un mensaje libre o a un template).</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-3-5">3.5 Cómo leer el contexto que te deja el bot</h3>
+  <p>Cuando el bot te escala, dentro de la conversación vas a ver dos cosas <b>antes</b> del mensaje al cliente:</p>
+
+  <ol>
+    <li><b>Mensaje público al cliente</b> (lo que el cliente ve en WhatsApp). Ejemplo: <i>"Voy a comunicarte con un compañero de Niko, un momento por favor"</i>.</li>
+    <li><b>Nota privada</b> (solo la ves tú, el cliente NO). Tiene fondo amarillo y dice "Private Note / Nota privada" arriba.</li>
+  </ol>
+
+  <p>La nota privada típicamente contiene:</p>
+
+  <div style="background:#fffbcc;border:1px solid #f7c948;border-radius:8px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;white-space:pre-line;margin:14px 0;">Cliente: Andrés Aguilar
+Deal: Casa Polanco - Fase 2
+Deal ID: 34798020364
+RPU: 971690800409
+Dirección CFE: Av. Ejemplo 123, CDMX
+Razón de escalamiento: Cliente reporta monitor fuera de línea hace 3 días. No sabe si su sistema es WiFi o SIM. Ya confirmó que tiene internet en casa.
+Imágenes adjuntas: [link]</div>
+
+  <div class="callout success">
+    <div class="ic">✓</div>
+    <div class="body">
+      <p><b>Léela antes de responder.</b> Tiene todo lo que necesitas para ayudar al cliente sin pedirle datos que ya dio.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-3-6">3.6 Cómo responder al cliente</h3>
+  <p>En la parte de abajo de la conversación hay dos pestañas:</p>
+  <ul>
+    <li><span class="btn-label">Responder<span class="es">Reply</span></span> todo lo que escribas aquí <b>le llega al cliente</b> en WhatsApp. Es la pestaña que usás para responderle.</li>
+    <li><span class="btn-label">Nota privada<span class="es">Private Note</span></span> todo lo que escribas aquí <b>NO le llega al cliente</b>. Sirve para dejar contexto a otro agente o a ti mismo después.</li>
+  </ul>
+
+  <figure class="shot">
+    <img src="screenshots/19-nota-privada.png" alt="Pestañas Responder y Nota privada en la barra de escritura" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/19-nota-privada.png</b>Pestañas Responder y Nota privada</div>
+    <figcaption>Arriba a la izquierda de la barra de escritura están las 2 pestañas. La que está seleccionada se ve con fondo blanco más oscuro. En este ejemplo está seleccionada <b>Responder</b> y la barra muestra "use template" porque la ventana 24h expiró. El ícono de WhatsApp abajo a la izquierda abre el selector de templates.</figcaption>
+  </figure>
+
+  <div class="callout danger">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>Revisá dos veces que estás en la pestaña correcta antes de mandar enter.</b> El error más común es escribir en Responder algo que era nota interna — el cliente lo recibe y queda en el historial.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">Adjuntar imágenes o archivos</h4>
+  <p>En la barra de escribir hay un ícono de <b>clip</b>. Click, selecciona el archivo y envía. WhatsApp acepta JPG, PNG, PDF y videos cortos. Si el archivo pesa más de 16 MB, súbelo a WeTransfer o Drive y pega el link.</p>
+
+  <h3 class="sub" id="sec-3-7">3.7 Cómo cerrar la conversación</h3>
+  <ol class="steps">
+    <li>Asegúrate de haberle confirmado al cliente que quedó resuelto. Pregunta: <i>"¿Hay algo más en lo que te pueda ayudar?"</i></li>
+    <li>Arriba a la derecha de la conversación, dale click al botón <span class="btn-label">Resolver<span class="es">Resolve</span></span>.</li>
+    <li>Al resolver, Chatwoot automáticamente le manda al cliente una encuesta <b>CSAT</b> de 1 a 5 estrellas. No hagas nada extra.</li>
+    <li>Ve a NocoDB y actualiza el ticket correspondiente (ver la sección de NocoDB).</li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p>Si el cliente te responde <b>después</b> de haber cerrado, se crea una conversación nueva en pending y el bot la recibe primero. Si necesita humano otra vez, te la vuelven a asignar.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-3-8">3.8 Notificaciones (OBLIGATORIO)</h3>
+
+  <div class="callout danger">
+    <div class="ic">!</div>
+    <div class="body">
+      <p>Sin notificaciones activas, te vas a perder casos y el cliente va a quedar esperando. <b>Es parte del trabajo</b>, no es opcional.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">En la computadora (web)</h4>
+  <ol class="steps">
+    <li>Dentro de Chatwoot, click en tu avatar (arriba a la derecha) → <span class="btn-label">Profile Settings<span class="es">Configuración de perfil</span></span>.</li>
+    <li>Baja hasta la sección <b>Notifications / Notificaciones</b>.</li>
+    <li>Activa <b>Audio Notifications</b> (sonido) y <b>Browser Push Notifications</b> (alerta aunque tengas la pestaña minimizada).</li>
+    <li>Cuando el navegador te pregunte "¿Permitir notificaciones de app.chatwoot.com?", dale <b>Permitir</b>.</li>
+    <li>Asegurate de marcar las opciones <b>Conversation Assigned</b> y <b>Conversation Created</b>.</li>
+  </ol>
+
+  <h4 class="minisub">En el celular (app móvil)</h4>
+  <ol class="steps">
+    <li>Descarga la app <b>Chatwoot</b> (iOS / Android), inicia sesión.</li>
+    <li>Cuando te pida permiso de notificaciones push, dale <b>Permitir</b>.</li>
+    <li>Dentro de la app: <b>Settings → Notifications → Push</b> y activa todo lo relacionado con <i>Conversation Assigned</i> y <i>Conversation Created</i>.</li>
+    <li>En los ajustes del celular, revisa que Chatwoot tenga permiso de notificaciones y no esté silenciada.</li>
+  </ol>
+
+  <p>Para validar que funcionan: pídele a Federico que te asigne una conversación de prueba. Si te llega notificación en el cel y en la compu, estás bien.</p>
+
+  <h3 class="sub" id="sec-3-9">3.9 Qué NO hacer en Chatwoot</h3>
+  <ul>
+    <li>❌ No cambies de <b>open / abierto</b> a <b>pending / pendiente</b> manualmente.</li>
+    <li>❌ No borres mensajes del cliente.</li>
+    <li>❌ No mandes mensajes a conversaciones asignadas a otro agente (a menos que te lo pidan).</li>
+    <li>❌ No uses la pestaña <b>Reply</b> para notas internas.</li>
+    <li>❌ No cierres una conversación sin antes haberle respondido al cliente.</li>
+  </ul>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 4 — Slack -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-4"><span class="num">04</span>Slack</h2>
+
+  <p class="sec-intro">Slack es donde te enteras de que hay un caso nuevo. Las alertas las dispara el bot cuando crea un ticket o escala una conversación. La urgencia se mide por el ícono y la @mención.</p>
+
+  <h3 class="sub" id="sec-4-1">4.1 A qué canales llegan</h3>
+
+  <p>No todas las alertas caen al mismo canal. El bot revisa el campo <code>canal_de_slack</code> del deal en HubSpot:</p>
+  <ul>
+    <li>Si el deal tiene <code>canal_de_slack</code> lleno (clientes con canal dedicado, ej: <code>#cliente-acme-soporte</code>), la alerta cae <b>ahí</b>.</li>
+    <li>Si el deal no tiene canal propio o el cliente no está en HubSpot, la alerta cae al canal default <code>#tickets-customer</code>.</li>
+  </ul>
+
+  <h4 class="minisub">Canales que debes tener abiertos con notificaciones</h4>
+  <ol>
+    <li><code>#tickets-customer</code> — <b>obligatorio para todos los agentes.</b> Es el canal default.</li>
+    <li>Los canales de los clientes que tú atiendes directamente. Federico te agrega a los canales de los deals donde eres CS Owner.</li>
+  </ol>
+
+  <h3 class="sub" id="sec-4-2">4.2 Cómo se ve una alerta</h3>
+
+  <p>Hay 2 estilos de alerta según el caso. Ambos llegan al mismo formato visual con los mismos campos, solo cambian el ícono y el estado.</p>
+
+  <figure class="shot">
+    <img src="screenshots/12-slack-escalada.png" alt="Alerta Slack tipo escalada urgente" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/12-slack-escalada.png</b>Alerta Slack: Conversación escalada (urgente)</div>
+    <figcaption><b>🚨 Conversación escalada</b> · estado <code>Atendido por CS</code>. El cliente te está esperando en WhatsApp ahora.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="screenshots/13-slack-ticket.png" alt="Alerta Slack tipo ticket creado por bot" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/13-slack-ticket.png</b>Alerta Slack: Ticket creado por bot (24h)</div>
+    <figcaption><b>🎫 Ticket creado por bot</b> · estado <code>Atendido por bot</code>. El bot ya prometió contactar en 24h, te toca seguimiento dentro de ese plazo.</figcaption>
+  </figure>
+
+  <h4 class="minisub">Campos clave</h4>
+  <ul>
+    <li><b>Caso #</b> — ID del ticket en NocoDB. Guárdalo: lo necesitas si más adelante tienes que mandar el template <a href="#tpl-seguimiento_caso_soporte"><code>seguimiento_caso_soporte</code></a>.</li>
+    <li><b>🔗 Chatwoot</b> — link directo a la conversación. Click para entrar sin buscar.</li>
+    <li><b>📋 NocoDB</b> — link a la tabla de tickets.</li>
+  </ul>
+
+  <h3 class="sub" id="sec-4-3">4.3 Dos tipos de alerta, leelas distinto</h3>
+
+  <div class="scenario-card scC">
+    <div class="sc-head">
+      <span class="sc-title">🚨 Escalamiento (Atendido por CS)</span>
+      <span class="urgency">≤15 min</span>
+    </div>
+    <p class="sc-body">El bot NO pudo resolver. El cliente te está esperando en WhatsApp <b>ahora mismo</b>.</p>
+    <p class="sc-body"><b>Pasos:</b> click en link de Chatwoot → leer nota privada → responderle al cliente directo.</p>
+  </div>
+
+  <div class="scenario-card scB">
+    <div class="sc-head">
+      <span class="sc-title">🎫 Ticket de seguimiento (Atendido por bot)</span>
+      <span class="urgency">≤24h hábiles</span>
+    </div>
+    <p class="sc-body">El bot ya le dijo al cliente "te contactamos en 24h hábiles" y te pasó la conversación. El cliente NO te está esperando en tiempo real, pero la conversación está open asignada a ti.</p>
+    <p class="sc-body"><b>Pasos:</b> click en link de Chatwoot → ver nota y Caso # → coordinar con la área correspondiente → responder al cliente → actualizar ticket en NocoDB.</p>
+    <p class="sc-body">Si se te venció la ventana de 24h de WhatsApp (el cliente no escribió en 1 día), usa el template <a href="#tpl-seguimiento_caso_soporte"><code>seguimiento_caso_soporte</code></a> para reabrir contacto.</p>
+  </div>
+
+  <h3 class="sub" id="sec-4-4">4.4 Cómo sabes si te mencionaron a ti</h3>
+  <p>El bot sabe a quién asignar cada ticket porque cada deal en HubSpot tiene un <b>CS Owner</b>:</p>
+  <ul>
+    <li>Si el CS Owner es <b>Luisen</b> → @mención a Luisen.</li>
+    <li>Si el CS Owner es alguien más (futuro miembro del equipo) → @mención a esa persona.</li>
+    <li>Si el deal no tiene CS Owner o el cliente no está identificado → @mención a <b>Federico</b> (backup).</li>
+  </ul>
+  <p>Si te mencionaron pero el caso no es tuyo (ej: se equivocaron en HubSpot), avisa a Federico para corregir el CS Owner.</p>
+
+  <h3 class="sub" id="sec-4-5">4.5 Si no recibiste una alerta que esperabas</h3>
+  <ol class="tight">
+    <li>Revisa el filtro <span class="btn-label">Mine<span class="es">Mías</span></span> en Chatwoot. A veces la conversación se asignó pero no llegó el ping.</li>
+    <li>Revisa <span class="btn-label">Unassigned<span class="es">Sin asignar</span></span> por si el bot no pudo asignar.</li>
+    <li>Si no la encuentras, avisa a Federico.</li>
+  </ol>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 5 — NocoDB -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-5"><span class="num">05</span>NocoDB · el sistema de tickets</h2>
+
+  <p class="sec-intro">Aquí vive el <b>estado real</b> del trabajo. Chatwoot es el chat, Slack es la alerta, <b>NocoDB es el sistema oficial</b>. Si un ticket no está actualizado en NocoDB, para efectos del equipo ese ticket no existe.</p>
+
+  <h3 class="sub" id="sec-5-1">5.1 Cómo entrar</h3>
+  <ul>
+    <li>URL: <a href="https://app.nocodb.com" target="_blank">app.nocodb.com</a> con tu correo <code>@niko.mx</code>.</li>
+    <li>Busca la base <b>Clientes Niko</b> (workspace <code>wmmiiev5</code>).</li>
+    <li>Abre la tabla <b>Tickets de soporte</b>.</li>
+    <li>Usa la vista <b>Tickets de soporte [tu nombre]</b>. Ya está filtrada para que solo veas los tuyos.</li>
+  </ul>
+
+  <figure class="shot">
+    <img src="screenshots/14-nocodb-tabla.png" alt="NocoDB · Tickets de soporte vista principal" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/14-nocodb-tabla.png</b>Tabla Tickets de soporte (primera mitad)</div>
+    <figcaption>Vista principal de la tabla <b>Tickets de soporte</b>: fecha · Id · razón de escalamiento · tipo de cliente · deal_id · clients.</figcaption>
+  </figure>
+
+  <h3 class="sub" id="sec-5-2">5.2 Columnas que sí o sí debes conocer</h3>
+  <table>
+    <thead>
+      <tr><th style="width:200px">Columna</th><th>Qué es</th><th>Quién la llena</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Id</b></td><td>Número único del ticket (ej: <code>247</code>). Es el <b>Caso #</b> que sale en las alertas Slack.</td><td>Automático</td></tr>
+      <tr><td><b>Fecha del ticket</b></td><td>Día en que el bot lo creó.</td><td>Automático</td></tr>
+      <tr><td><b>clients</b></td><td>Link al cliente (deal_id de HubSpot).</td><td>Automático</td></tr>
+      <tr><td><b>Tipo de caso</b></td><td>Descripción corta (ej: "Monitor offline", "Cancelación").</td><td>Bot</td></tr>
+      <tr><td><b>Estado del ticket</b></td><td>En qué fase está. Ver la sub-sección "Los 4 estados del ticket" más abajo.</td><td>Bot al crear / <b>tú lo actualizas</b></td></tr>
+      <tr><td><b>Fecha estimada de resolución</b></td><td>Cuándo crees que vas a resolverlo. <b>Obligatorio</b>.</td><td>Tú</td></tr>
+      <tr><td><b>Notas del ticket</b></td><td>Descripción del problema + historial de avances.</td><td>Bot al crear / tú agregas seguimiento</td></tr>
+      <tr><td><b>Razón de escalamiento</b></td><td>Categoría del problema (MultiSelect).</td><td>Bot</td></tr>
+      <tr><td><b>Alerta resolución</b></td><td>Semáforo automático del ticket: ✅ EN TIEMPO / ⚠️ EN RIESGO / 💀 ATRASADO / ✅ RESUELTO.</td><td>Automático</td></tr>
+      <tr><td><b>HubSpot URL</b></td><td>Link directo al deal en HubSpot.</td><td>Automático</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="shot">
+    <img src="screenshots/15-nocodb-csowner.png" alt="NocoDB · CS Owner, Proceso CS, Estado del ticket" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/15-nocodb-csowner.png</b>Vista con CS Owner, Proceso CS, fechas, Estado</div>
+    <figcaption>Segunda parte: <b>CS Owner</b>, <b>Proceso CS</b> (lifecycle del cliente), días transcurridos, fecha estimada, y <b>estado del ticket</b>.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="screenshots/16-nocodb-notas.png" alt="NocoDB · Notas, Área escalada, HubSpot URL" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/16-nocodb-notas.png</b>Vista con Área escalada, Notas, HubSpot URL</div>
+    <figcaption>Tercera parte: <b>Área escalada</b> (cuando pasás a otra área), <b>Notas del ticket</b>, historial, y link al deal en HubSpot.</figcaption>
+  </figure>
+
+  <h3 class="sub" id="sec-5-3">5.3 Los 4 estados del ticket</h3>
+  <p>Este es el campo que más vas a tocar. Hay 4 opciones que tienes que mover conforme avanzas:</p>
+
+  <figure class="shot">
+    <img src="screenshots/17-nocodb-estado.png" alt="Estados del ticket: Ticket resuelto, Atendido por bot, Escalado por bot a CS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/17-nocodb-estado.png</b>Close-up de la columna Estado del ticket</div>
+    <figcaption>Cómo se ven los estados en NocoDB. Cada uno tiene color distinto para identificación rápida.</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th style="width:200px">Estado</th><th>Significa</th><th>Qué haces</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill blue">Atendido por bot</span></td>
+        <td>El bot creó el ticket y le hizo triage. <b>Escenario A:</b> bot resolvió y cerró solo, no hay seguimiento. <b>Escenario B:</b> bot prometió contactar en 24h, tienes seguimiento.</td>
+        <td>Si es Escenario B: cambia a <code>Atendido por CS</code> al empezar.</td>
+      </tr>
+      <tr>
+        <td><span class="pill red">Atendido por CS</span></td>
+        <td>El bot escaló o tú tomaste un ticket. Tú estás trabajando el caso.</td>
+        <td>Ponle <b>Fecha estimada de resolución</b>, trabaja el caso, actualiza notas.</td>
+      </tr>
+      <tr>
+        <td><span class="pill" style="background:#e1bee7;color:#6a1b9a">Escalado internamente</span></td>
+        <td>No puedes resolverlo solo, lo pasaste a otra área (APX, Ingeniería, Legal, etc.).</td>
+        <td>Llena: Área escalada · Quién lo escala · Fecha estimada nueva · nota explicando.</td>
+      </tr>
+      <tr>
+        <td><span class="pill green">Ticket resuelto</span></td>
+        <td>Caso cerrado, cliente confirmó.</td>
+        <td>Cierra Chatwoot con Resolve → cambia ticket a este estado → agrega nota final.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub" id="sec-5-4">5.4 Fecha estimada de resolución (OBLIGATORIO)</h3>
+
+  <div class="callout danger">
+    <div class="ic">!</div>
+    <div class="body">
+      <p>Cada ticket que tengas asignado <b>DEBE</b> tener Fecha estimada de resolución. Sin excepciones. Sin esta fecha, el semáforo automático queda vacío y Federico no puede saber si estás en tiempo.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">Cómo decidir la fecha</h4>
+  <ul class="tight">
+    <li><b>Caso simple</b> (duda de facturación): 1-2 días hábiles.</li>
+    <li><b>Caso con visita técnica:</b> pregúntale al equipo y pon lo que te digan.</li>
+    <li><b>Caso escalado a otra área:</b> usa la fecha que te dé esa área.</li>
+    <li><b>No sabes:</b> pon 5 días y actualiza después cuando tengas info.</li>
+  </ul>
+
+  <h4 class="minisub">El semáforo automático</h4>
+  <ul class="tight">
+    <li>✅ <b>EN TIEMPO</b> — la fecha está a más de 1 día.</li>
+    <li>⚠️ <b>EN RIESGO</b> — faltan 24h o menos. <b>Apúrate.</b></li>
+    <li>💀 <b>ATRASADO</b> — la fecha ya pasó y sigue abierto. <b>Revísalo YA.</b></li>
+    <li>✅ <b>RESUELTO</b> — el ticket está cerrado.</li>
+  </ul>
+
+  <h3 class="sub" id="sec-5-5">5.5 Notas de seguimiento</h3>
+  <p>Cada vez que hagas algo (mandas correo, hablas con cliente, escalas a otra área), agrega una línea en <b>Notas del ticket</b> con fecha entre corchetes:</p>
+
+  <div style="background:var(--grey-50);border:1px solid var(--grey-200);border-radius:8px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;margin:14px 0;">[2026-05-19] Hablé con cliente por WhatsApp. Confirmó que el monitor ya prendió solo. Queda pendiente llamar mañana para validar.
+[2026-05-20] Llamé a cliente. Todo OK. Cierro ticket.</div>
+
+  <h3 class="sub" id="sec-5-6">5.6 Vistas útiles</h3>
+  <ul class="tight">
+    <li><b>Tickets de soporte [tu nombre]</b> → solo los tuyos.</li>
+    <li><b>Tickets de soporte RESUELTOS</b> → histórico cerrados.</li>
+    <li><b>Seguimiento APX</b> → los que están con APX.</li>
+    <li><b>Open a ticket for Customer Success</b> → formulario para crear tickets manuales (si el cliente te escribió por otro canal).</li>
+  </ul>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 6 — Mensajes reactivos -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-6"><span class="num">06</span>Mensajes reactivos · Templates</h2>
+
+  <p class="sec-intro">Cuando necesitas escribirle a un cliente y la <b>ventana de 24h de WhatsApp</b> ya expiró, no puedes mandar texto libre. Solo puedes usar <b>templates pre-aprobados por Meta</b>. Aquí están los 9 templates aprobados que tú puedes operar.</p>
+
+  <h3 class="sub" id="sec-6-1">6.1 Cuándo podés escribirle al cliente (y de qué forma)</h3>
+
+  <p>Antes de mandar nada, fijate en <b>dos cosas</b>:</p>
+  <ol>
+    <li><b>Estado de la conversación</b> en Chatwoot: pendiente, abierta o resuelta.</li>
+    <li><b>Ventana de 24h de WhatsApp</b>: si el cliente te escribió en las últimas 24h o no.</li>
+  </ol>
+
+  <p>La combinación de los 2 te dice qué podés hacer:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Estado de la conv</th>
+        <th>Cliente escribió hace…</th>
+        <th>Qué podés mandarle</th>
+        <th>Pasos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Pendiente</b></td>
+        <td>cualquier momento</td>
+        <td>Nada todavía — el bot atiende</td>
+        <td>Si querés tomar control, click <span class="btn-label">Abrir<span class="es">Open</span></span> primero.</td>
+      </tr>
+      <tr>
+        <td><b>Abierta</b></td>
+        <td>menos de 24h</td>
+        <td>Mensaje libre (texto, imagen, audio, PDF)</td>
+        <td>Pestaña <span class="btn-label">Responder<span class="es">Reply</span></span>, escribes y mandas.</td>
+      </tr>
+      <tr>
+        <td><b>Abierta</b></td>
+        <td>más de 24h</td>
+        <td>Solo template aprobado</td>
+        <td>La barra está bloqueada. Click en el ícono de WhatsApp abajo a la izquierda → elegir template (ver paso a paso en la siguiente sub-sección).</td>
+      </tr>
+      <tr>
+        <td><b>Resuelta</b></td>
+        <td>menos de 24h</td>
+        <td>Mensaje libre, pero <b>primero hay que Reabrir</b></td>
+        <td>Click <span class="btn-label">Reabrir<span class="es">Reopen</span></span> → conv pasa a abierta → ya podés escribir en <span class="btn-label">Responder<span class="es">Reply</span></span>.</td>
+      </tr>
+      <tr>
+        <td><b>Resuelta</b></td>
+        <td>más de 24h</td>
+        <td>Solo template aprobado, <b>y primero hay que Reabrir</b></td>
+        <td>Click <span class="btn-label">Reabrir<span class="es">Reopen</span></span> → la barra queda bloqueada → mandás template (ver paso a paso en la siguiente sub-sección). Cuando el cliente responda, se reactiva la ventana y ya podés escribir libre.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <div class="ic">i</div>
+    <div class="body">
+      <p><b>Cómo saber rápido si la ventana de 24h expiró:</b> la barra de escribir se pone <b>blanca con texto gris</b> y aparece el mensaje <i>"Sólo puede responder a esta conversación usando una plantilla de mensaje debido a Restricción de la ventana de mensajes de 24 horas"</i>. Si la barra está habilitada y podés tipear normal, la ventana sigue activa.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>NO escribas en una conv en estado pendiente o resuelta sin Abrir/Reabrir primero.</b> Si lo intentás, Chatwoot puede dejar el mensaje en <i>"Error al enviar"</i> y, si la conv está resuelta + ventana 24h vencida, hasta puede perderse el mensaje silencioso. Los pasos son obligatorios.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-6-2">6.2 Cómo enviar un template desde Chatwoot</h3>
+
+  <div class="callout danger">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>El orden importa.</b> Para que el cliente responda en la <b>misma conversación</b> (y no se cree una nueva pendiente donde el bot reciba la respuesta), tenés que <b>primero llevar la conv a estado Abierto</b> y después mandar el template.</p>
+      <p>Según el estado actual de la conv:</p>
+      <ul style="margin-top:6px">
+        <li>Si está <b>Resuelta</b> → click <span class="btn-label">Reabrir<span class="es">Reopen</span></span> arriba a la derecha.</li>
+        <li>Si está <b>Pendiente</b> (el bot la está atendiendo) → click <span class="btn-label">Abrir<span class="es">Open</span></span> arriba a la derecha.</li>
+        <li>Si ya está <b>Abierta</b> → no necesitás tocar nada, pasá directo al template.</li>
+      </ul>
+      <p style="margin-top:6px">Si saltás este paso con una conv cerrada, cuando el cliente responda al template Chatwoot crea una conversación nueva pendiente, el bot la atiende primero y vos perdés el contexto del caso.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">Flujo paso a paso</h4>
+
+  <ol class="steps">
+    <li>Abrí la conversación del cliente (típicamente está en estado <b>Resuelta</b> de antes).</li>
+    <li>Click en el botón de arriba a la derecha — <span class="btn-label">Reabrir<span class="es">Reopen</span></span> si está resuelta, o <span class="btn-label">Abrir<span class="es">Open</span></span> si está pendiente. La conv pasa a <b>Abierta</b>. Si el último mensaje del cliente fue hace más de 24h, la barra de escribir queda bloqueada con el mensaje rojo <i>"Sólo puede responder a esta conversación usando una plantilla de mensaje debido a Restricción de la ventana de mensajes de 24 horas"</i>.
+      <figure class="shot">
+        <img src="screenshots/05-conv-bloqueada-click-reabrir.png" alt="Conversación con ventana 24h bloqueada" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/05-conv-bloqueada-click-reabrir.png</b>Conv con la barra roja "ventana 24h"</div>
+        <figcaption>Vista de la conversación con la <b>ventana de 24h expirada</b>. La barra roja indica que solo podés responder con plantilla. Arriba a la derecha aparece el botón <b>Reabrir</b>.</figcaption>
+      </figure>
+    </li>
+    <li>En la esquina <b>inferior izquierda</b> de la barra de escribir, vas a ver un ícono de WhatsApp. Dale click ahí.
+      <figure class="shot">
+        <img src="screenshots/06-select-plantillawa-conv-bloqueada.png" alt="Ubicación del botón Plantillas de Whatsapp en la barra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/06-select-plantillawa-conv-bloqueada.png</b>Dónde está el botón de plantillas WA con la conv bloqueada</div>
+        <figcaption>Con la conversación reabierta pero bloqueada por ventana 24h, el ícono de WhatsApp es la única forma de mandar mensaje. Está en la esquina inferior izquierda de la barra de escribir.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/07-tooltip-plantillas.png" alt="Tooltip Plantillas de Whatsapp" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/07-tooltip-plantillas.png</b>Tooltip Plantillas de Whatsapp visible</div>
+        <figcaption>Al pasar el cursor encima aparece el tooltip <i>"Plantillas de Whatsapp"</i>.</figcaption>
+      </figure>
+    </li>
+    <li>Se abre el modal <b>Plantillas de Whatsapp · Seleccione la plantilla de Whatsapp que desea enviar</b>. Usá el buscador o desplazate por la lista. Cada template muestra su body, botones y categoría.
+      <figure class="shot">
+        <img src="screenshots/08-modal-plantillas.png" alt="Modal selección de plantillas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/08-modal-plantillas.png</b>Modal con lista de plantillas aprobadas</div>
+        <figcaption>Modal con todas las plantillas aprobadas por Meta. Click en la que necesites.</figcaption>
+      </figure>
+    </li>
+    <li>Click en la plantilla deseada. Se muestra <b>Configure template</b> con el preview del body y los campos para llenar las variables. Llená cada <code>{{N}}</code> con el dato real (nombre del cliente, fecha, etc).
+      <figure class="shot">
+        <img src="screenshots/09-configure-template.png" alt="Configure template - llenar variables" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="missing"><b>screenshots/09-configure-template.png</b>Configure template con campos de variables</div>
+        <figcaption>Llená cada variable con el dato real. Doble-checkeá antes de enviar — queda en el chat para siempre.</figcaption>
+      </figure>
+    </li>
+    <li>Click en <span class="btn-label">Enviar mensaje<span class="es">Send</span></span>. El cliente recibe el template como mensaje normal de WhatsApp.</li>
+  </ol>
+
+  <div class="callout success">
+    <div class="ic">✓</div>
+    <div class="body">
+      <p><b>Por qué este orden:</b> Reabrir primero asegura que la conversación esté en <b>open</b>. Cuando el cliente responda al template, su mensaje cae <b>sobre esta misma conversación</b> (porque ya está abierta y asignada a vos). No se crea una conversación nueva, el bot inbound no se entromete, y vos podés seguir el caso directo desde donde se quedó.</p>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>Cada envío de template tiene costo</b> para Niko (Meta cobra por conversación). Para seguimientos legítimos está justificado, pero no abuses con envíos innecesarios o pruebas en cuentas de clientes reales.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-6-3">6.3 Los 9 templates aprobados</h3>
+  <p>Cada card tiene el copy real, las variables, cuándo usarlo, y un preview de cómo lo va a ver el cliente.</p>
+
+  <!-- ============ TPL 1: seguimiento_caso_soporte ============ -->
+  <div class="tpl-card" id="tpl-seguimiento_caso_soporte">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">es_MX</span>
+        <span class="pill">Más usado</span>
+      </div>
+      <div class="name">seguimiento_caso_soporte</div>
+      <p class="purpose"><b>Para qué:</b> retomar el seguimiento de un ticket cuando la ventana de 24h expiró. Es el template que usarás más seguido.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente. Ej: <code>Jorge</code></li>
+        <li><code>{{2}}</code> Número de caso (Caso # de NocoDB). Ej: <code>42</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> tienes una actualización para un cliente sobre su caso, pero ya pasaron más de 24h desde que él te escribió.<br>
+        <b>NO usar cuando:</b> la ventana sigue abierta (la barra de escribir está habilitada), o el cliente está en medio de una conversación activa.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Actualización de tu caso #<span class="var">42</span>.
+
+<span class="var">Jorge</span>, un especialista de Niko Energy necesita continuar el seguimiento contigo.
+
+Toca Aceptar para retomar la conversación.<span class="time">14:08</span></div>
+        <div class="wa-buttons"><div class="wa-btn">Aceptar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 2: cs_programar_fechas_vtd ============ -->
+  <div class="tpl-card" id="tpl-cs_programar_fechas_vtd">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">es_MX</span>
+      </div>
+      <div class="name">cs_programar_fechas_vtd</div>
+      <p class="purpose"><b>Para qué:</b> ofrecerle al cliente dos fechas tentativas para agendar su Visita Técnica de Detalle (VTD).</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Primera fecha tentativa. Ej: <code>26 de mayo de 2026</code></li>
+        <li><code>{{3}}</code> Segunda fecha tentativa. Ej: <code>28 de mayo de 2026</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> necesitas coordinar la VTD pero la conversación está cerrada o expiró la ventana. Antes de enviarlo, alinea con Live-ops para que las 2 fechas que propones realmente tengan capacidad técnica.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble"><span class="head-bold">Coordinar Visita Técnica de Detalle</span>Buen día, <span class="var">Luisen</span>. Esperamos que se encuentre muy bien.
+
+Nos gustaría agendar su Visita Técnica de Detalle y le ofrecemos las siguientes opciones:
+
+1. <span class="var">26 de mayo de 2026</span>
+2. <span class="var">28 de mayo de 2026</span>
+
+De clic en la fecha de su preferencia<span class="footer-grey">Niko Energy</span><span class="time">11:24</span></div>
+        <div class="wa-buttons">
+          <div class="wa-btn">Opción 1</div>
+          <div class="wa-btn">Opción 2</div>
+          <div class="wa-btn">Otra fecha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 3: cs_apx_visita_mantenimiento ============ -->
+  <div class="tpl-card" id="tpl-cs_apx_visita_mantenimiento">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">es_MX</span>
+      </div>
+      <div class="name">cs_apx_visita_mantenimiento</div>
+      <p class="purpose"><b>Para qué:</b> coordinar una visita de mantenimiento del equipo de Monitoreo y Mantenimiento (APX). Permite especificar el tipo de servicio y rango horario.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Servicio específico. Ej: <code>limpieza de paneles</code> / <code>termografía</code> / <code>revisión anual</code></li>
+        <li><code>{{3}}</code> Fecha propuesta. Ej: <code>26 de mayo de 2026</code></li>
+        <li><code>{{4}}</code> Hora de inicio. Ej: <code>9am</code></li>
+        <li><code>{{5}}</code> Hora de fin. Ej: <code>12pm</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> APX te indicó que el cliente necesita una visita de mantenimiento. Coordínalo entre ti y APX antes de enviar para que las 5 variables sean correctas.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Buen día, <span class="var">Luisen</span>.
+
+Nuestro departamento de Monitoreo y Mantenimiento requiere realizar la/el <span class="var">limpieza de paneles</span> en su instalación.
+
+¿Tendría disponibilidad para recibirnos el día <span class="var">26 de mayo</span> entre <span class="var">9am</span> y <span class="var">12pm</span>?
+
+Recuerde que tener estos servicios son clave para tener una buena generación de su sistema.
+
+Quedamos atentos.<span class="footer-grey">Niko Energy</span><span class="time">10:15</span></div>
+        <div class="wa-buttons">
+          <div class="wa-btn">Si, confirmo la fecha</div>
+          <div class="wa-btn">No, otra fecha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 4: cs_solicitud_retrabajos_postcomisionamiento ============ -->
+  <div class="tpl-card" id="tpl-cs_solicitud_retrabajos_postcomisionamiento">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">en (es_MX en body)</span>
+      </div>
+      <div class="name">cs_solicitud_retrabajos_postcomisionamiento</div>
+      <p class="purpose"><b>Para qué:</b> coordinar una visita de calidad / re-trabajos después del comisionamiento (cuando hay observaciones en auditoría).</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Fecha propuesta. Ej: <code>26 de mayo de 2026</code></li>
+        <li><code>{{3}}</code> Hora de inicio. Ej: <code>11am</code></li>
+        <li><code>{{4}}</code> Hora de fin. Ej: <code>3pm</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> el equipo de calidad detectó adecuaciones necesarias después del comisionamiento y necesitan re-visitar al cliente.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Buen día, <span class="var">Luisen</span>.
+
+Nuestro departamento de calidad requiere realizar una visita de verificación y posibles adecuaciones en su instalación.
+
+¿Tendría disponibilidad para recibirnos el día <span class="var">26 de mayo</span> entre <span class="var">11am</span> y <span class="var">3pm</span>?
+
+Quedo atento.<span class="time">9:30</span></div>
+        <div class="wa-buttons">
+          <div class="wa-btn">Si, fecha confirmada</div>
+          <div class="wa-btn">No, otra fecha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 5: cs_coordinacion_de_accesos ============ -->
+  <div class="tpl-card" id="tpl-cs_coordinacion_de_accesos">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">es_MX</span>
+      </div>
+      <div class="name">cs_coordinacion_de_accesos</div>
+      <p class="purpose"><b>Para qué:</b> abrir una conversación con el cliente para coordinar accesos al sitio antes de una instalación o visita técnica.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> necesitas obtener detalles de acceso al sitio (códigos de garita, QR, INE, contacto en obra) y ya no estás en la ventana de 24h. El template solo abre el canal — la conversación real la sigues tú una vez que el cliente responda.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble"><span class="head-bold">Coordinación de accesos</span>Hola <span class="var">Luisen</span>, espero que estés bien.
+
+Para coordinar la instalación o visita de manera eficiente, necesitamos alinear los accesos al sitio.
+
+Haz clic en iniciar proceso<span class="time">15:20</span></div>
+        <div class="wa-buttons"><div class="wa-btn">Iniciar proceso</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 6: cs_aviso_proceso_interconexion ============ -->
+  <div class="tpl-card" id="tpl-cs_aviso_proceso_interconexion">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">en (es_MX en body)</span>
+      </div>
+      <div class="name">cs_aviso_proceso_interconexion</div>
+      <p class="purpose"><b>Para qué:</b> avisarle al cliente sobre un avance, atraso, o requerimiento específico de su proceso de interconexión con CFE. Permite mensaje libre en la variable {{2}}.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Mensaje específico con el detalle. Ej: <code>Necesitamos que nos envíes los documentos XYZ con mejor calidad de foto</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> necesitas avisarle algo concreto del trámite de interconexión (faltan documentos, hubo un avance, CFE pidió algo). El detalle va en la variable libre {{2}} — sé claro y específico ahí.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Hola <span class="var">Luisen</span>, espero que estés bien.
+
+Tenemos una información sobre tu proceso de interconexión:
+
+<span class="var">Necesitamos que nos envíes los documentos XYZ con mejor calidad de foto</span>
+
+Inicia la conversación para darte más detalles.<span class="footer-grey">Niko Energy</span><span class="time">12:00</span></div>
+        <div class="wa-buttons"><div class="wa-btn">Iniciar conversación</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 7: cs_enviar_orden_de_construccion ============ -->
+  <div class="tpl-card" id="tpl-cs_enviar_orden_de_construccion">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill blue">Utility</span>
+        <span class="pill muted">es_MX</span>
+      </div>
+      <div class="name">cs_enviar_orden_de_construccion</div>
+      <p class="purpose"><b>Para qué:</b> enviarle al cliente el link de la Orden de Construcción para firma electrónica. Acelera el siguiente paso del proceso.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Link de Drive / sistema de firmas. Ej: <code>https://drive.google.com/drive/folders/1aEm...</code></li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> Planeación / Construcción confirmaron que la Orden de Construcción está lista para firma. Pega el link real en {{2}} — no uses placeholders.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble"><span class="head-bold">Firmar orden de construcción</span>Hola <span class="var">Luisen</span>, espero que se encuentre muy bien.
+
+Su Orden de Construcción está lista para firma electrónica.
+
+Le pedimos firmarla a la brevedad para continuar con el siguiente paso de su proceso de instalación:
+
+<span class="var">https://drive.google.com/...</span>
+
+Quedamos a sus órdenes ante cualquier duda.<span class="footer-grey">Niko Energy</span><span class="time">10:00</span></div>
+        <div class="wa-buttons">
+          <div class="wa-btn">Firmado</div>
+          <div class="wa-btn">Tengo dudas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 8: cs_apx_general ============ -->
+  <div class="tpl-card" id="tpl-cs_apx_general">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill green">Marketing</span>
+        <span class="pill muted">es_MX</span>
+      </div>
+      <div class="name">cs_apx_general</div>
+      <p class="purpose"><b>Para qué:</b> aviso general de APX que no calza en los templates específicos (mantenimiento, retrabajos). Permite mensaje libre en {{2}}. Categoría Marketing.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+        <li><code>{{2}}</code> Mensaje libre de APX</li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> APX necesita comunicar algo al cliente que no es agendamiento de visita (avisos preventivos, recomendaciones de uso, alertas no urgentes). Al ser <b>categoría Marketing</b>, el costo por mensaje es distinto — coordínalo con Federico antes de usarlo en volumen alto.<br>
+        <span style="color:var(--red-500)"><b>OJO:</b> el botón dice "Iniciar convesación" (typo en el template aprobado por Meta). Está en proceso de corrección — por ahora el cliente lo verá así.</span>
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Hola <span class="var">Luisen</span>,
+
+tenemos un mensaje importante de Monitoreo y Mantenimiento de Niko:
+
+<span class="var">mensaje con el detalle</span>
+
+Da clic en iniciar conversación si tienes dudas o comentarios.<span class="footer-grey">Niko Energy</span><span class="time">11:30</span></div>
+        <div class="wa-buttons"><div class="wa-btn">Iniciar convesación</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TPL 9: notificacion_canal_atencioncliente ============ -->
+  <div class="tpl-card" id="tpl-notificacion_canal_atencioncliente">
+    <div class="tpl-info">
+      <div class="tags">
+        <span class="pill green">Marketing</span>
+        <span class="pill muted">es_MX</span>
+        <span class="pill">Campaña masiva</span>
+      </div>
+      <div class="name">notificacion_canal_atencioncliente</div>
+      <p class="purpose"><b>Para qué:</b> anunciarle a un cliente existente que el canal centralizado de WhatsApp está disponible. Pensado para uso en <b>campañas masivas</b> (ver la sección de Campañas masivas) — no para envío 1:1.</p>
+
+      <div class="vars-label">Variables a llenar</div>
+      <ul class="vars-list">
+        <li><code>{{1}}</code> Primer nombre del cliente</li>
+      </ul>
+
+      <div class="when">
+        <b>Usar cuando:</b> lanzas una campaña masiva para informar a un grupo de clientes existentes que ahora pueden contactarlos por este canal. Se opera desde la sección de Campañas (ver más abajo), no manualmente uno por uno.
+      </div>
+    </div>
+    <div class="tpl-preview">
+      <div class="wa-mockup">
+        <div class="wa-bubble">Hola <span class="var">Federico</span>, somos tu equipo de <b>Niko Energy.</b>
+
+A partir de ahora puedes contactarnos por este número de WhatsApp para cualquier tema relacionado con tu sistema fotovoltaico:
+
+<b>monitoreo, generación de energía, facturación, garantías, soporte técnico o cualquier duda o petición que te pueda surgir.</b>
+
+Por favor, <b>guarda este contacto</b> y escríbenos cuando lo necesites, aquí estamos.<span class="footer-grey">Niko Energy - Canal oficial y verificado por META</span><span class="time">10:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-6-4">6.4 Qué pasa después de enviar un template</h3>
+  <ul>
+    <li>El template le llega al cliente como mensaje de WhatsApp normal.</li>
+    <li>Si el cliente <b>responde</b> (texto o botón Quick Reply), <b>se reactiva la ventana de 24h</b>. A partir de ese momento puedes responder libremente con <span class="btn-label">Reply<span class="es">Responder</span></span>.</li>
+    <li>Si el cliente <b>no responde</b>, no podrás mandarle texto libre. Solo puedes mandarle otro template (cuidado con el costo).</li>
+    <li>La conversación queda <b>open / abierto</b> asignada a ti. El bot inbound NO va a entrometerse mientras esté así.</li>
+  </ul>
+
+  <h3 class="sub" id="sec-6-5">6.5 Reglas de oro de templates</h3>
+  <ul>
+    <li>✅ Antes de enviar: <b>revisa que todas las variables estén bien llenas</b>. Un nombre mal escrito o una fecha incorrecta queda en el chat para siempre.</li>
+    <li>✅ Verifica que sea el template <b>correcto para el caso</b>. Cada uno tiene un propósito específico.</li>
+    <li>❌ No envíes templates a conversaciones que están en <b>pending</b> (el bot está atendiendo).</li>
+    <li>❌ No uses <code>cs_apx_general</code> para un caso que tiene su template específico — usa el específico.</li>
+    <li>❌ No uses <code>notificacion_canal_atencioncliente</code> para envíos individuales — es para campañas masivas.</li>
+  </ul>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 7 — Campañas masivas -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-7"><span class="num">07</span>Campañas masivas · WhatsApp One-off</h2>
+
+  <p class="sec-intro">Chatwoot permite enviar un template a <b>cientos de clientes a la vez</b>, con variables personalizadas por contacto. Es la herramienta para anunciar el canal a clientes existentes, recordar mantenimientos preventivos a una región, comunicar avisos masivos no urgentes, etc.</p>
+
+  <h3 class="sub" id="sec-7-1">7.1 Cuándo usar una campaña vs envío 1:1</h3>
+  <table>
+    <thead>
+      <tr><th>Situación</th><th>Recomendado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Avisarle a 1 cliente sobre su caso específico</td><td><b>Envío 1:1</b> con template (ver Mensajes reactivos arriba)</td></tr>
+      <tr><td>Anunciar el canal centralizado a los clientes de un piloto (20-100 contactos)</td><td><b>Campaña masiva</b> con <code>notificacion_canal_atencioncliente</code></td></tr>
+      <tr><td>Recordar a clientes de una región sobre limpieza de paneles esta temporada (10-50 contactos)</td><td><b>Campaña masiva</b> con <code>cs_apx_visita_mantenimiento</code> personalizando fechas/horas</td></tr>
+      <tr><td>Notificar a clientes afectados por un cambio regulatorio CFE</td><td><b>Campaña masiva</b> con <code>cs_aviso_proceso_interconexion</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub" id="sec-7-2">7.2 Antes de crear: preparar la audiencia con Labels</h3>
+
+  <p>La audiencia de una campaña se elige por <b>Labels / Etiquetas</b>. Una Label es una etiqueta que tú le pones a un grupo de contactos para identificarlos. Ej: <code>piloto-canal-may26</code>, <code>region-cdmx</code>, <code>cliente-comercial</code>.</p>
+
+  <ol class="steps">
+    <li>En Chatwoot, ve a <span class="btn-label">Labels<span class="es">Etiquetas</span></span> en la barra lateral (icono de etiqueta). Si no existe la label que necesitas, créala con un nombre claro.</li>
+    <li>Ve a <span class="btn-label">Contacts<span class="es">Contactos</span></span> en la barra superior. Filtra los contactos que quieres incluir (por teléfono, ciudad, etiqueta existente, etc.).</li>
+    <li>Selecciona los contactos uno por uno o todos a la vez con la casilla de la cabecera.</li>
+    <li>Click en <span class="btn-label">Actions<span class="es">Acciones</span></span> → <b>Add label</b> y elige la label que creaste.</li>
+    <li>Verifica el conteo. La audiencia final de tu campaña va a ser <b>todos los contactos con esa label</b>.</li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p>Asegurate que <b>todos los contactos de la label tengan un teléfono válido en formato MX</b> (sin placeholders tipo <code>+529999999999</code>). Chatwoot no manda a teléfonos inválidos pero igual queda registrado como fallo.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-7-3">7.3 Crear la campaña paso a paso</h3>
+
+  <p>En la sección <b>Campañas</b> de Chatwoot hay 3 sub-tipos: <b>Live Chat</b> (chat web — no lo usamos), <b>SMS</b> (no lo usamos), y <b>WhatsApp</b> (este es).</p>
+
+  <figure class="shot">
+    <img src="screenshots/10-campanas-livechat.png" alt="Sección Campañas con sub-categorías" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/10-campanas-livechat.png</b>Sección Campañas (sub-categorías Live Chat / SMS / WhatsApp)</div>
+    <figcaption>Sub-secciones de <b>Campañas</b>. Para nuestro caso siempre vas a <b>WhatsApp</b>.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li>En la barra lateral de Chatwoot, click en <span class="btn-label">Campañas<span class="es">Campaigns</span></span> (ícono de megáfono).</li>
+    <li>Click en la sub-sección <b>WhatsApp</b>.</li>
+    <li>Click <span class="btn-label">+ Crear campaña<span class="es">+ Create campaign</span></span> arriba a la derecha. Se abre un modal lateral.</li>
+    <li>Llena los campos en este orden:
+      <ul style="margin-top:8px">
+        <li><b>Título</b> — nombre interno (ej: <code>anuncio-canal-piloto-may26</code>). Solo lo ves tú.</li>
+        <li><b>Seleccione una bandeja de entrada</b> — elige el inbox <b>Niko Energy Soporte WhatsApp</b>.</li>
+        <li><b>WhatsApp Template</b> — elige el template aprobado (ej: <code>notificacion_canal_atencioncliente</code>). Aparece el preview con sus variables.</li>
+        <li><b>Audiencia</b> — selecciona la(s) <b>etiqueta(s) personalizada(s)</b> que creaste con tus contactos.</li>
+        <li><b>Programar tiempo</b> — elige fecha y hora de envío. Si lo dejas vacío, sale apenas le des Crear.</li>
+      </ul>
+    </li>
+    <li>Click <span class="btn-label">Crear<span class="es">Create</span></span>. La campaña queda programada.</li>
+  </ol>
+
+  <figure class="shot">
+    <img src="screenshots/11-modal-whatsapp-campaing.png" alt="Modal Crear campaña de WhatsApp" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="missing"><b>screenshots/11-modal-whatsapp-campaing.png</b>Modal lateral Crear campaña de WhatsApp</div>
+    <figcaption>Modal de creación. <b>OJO:</b> el campo de variables del template no aparece visible hasta que selecciones el template. Ahí es donde poné las variables Liquid (más abajo en esta misma sección).</figcaption>
+  </figure>
+
+  <h3 class="sub" id="sec-7-4">7.4 Variables Liquid · personalización por contacto</h3>
+
+  <div class="callout info">
+    <div class="ic">i</div>
+    <div class="body">
+      <p><b>Feature nuevo (PR Chatwoot #13649, abr 2026).</b> Antes las variables de los templates en campañas eran texto fijo igual para todos. Ahora puedes usar variables Liquid que se reemplazan <b>por contacto al momento del envío</b>.</p>
+    </div>
+  </div>
+
+  <p>Las 4 variables Liquid disponibles:</p>
+  <table>
+    <thead>
+      <tr><th style="width:240px">Variable</th><th>Qué inserta</th><th>Ejemplo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>{{contact.name}}</code></td><td>Nombre completo del contacto</td><td><code>Juan Pérez</code></td></tr>
+      <tr><td><code>{{contact.email}}</code></td><td>Email del contacto</td><td><code>juan@cliente.com</code></td></tr>
+      <tr><td><code>{{agent.name}}</code></td><td>Nombre del agente que crea la campaña</td><td><code>Luisen Moro</code></td></tr>
+      <tr><td><code>{{account.name}}</code></td><td>Nombre de la cuenta (Niko Energy)</td><td><code>Niko Energy</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>Cuando llenes la variable <code>{{1}}</code> de un template, en lugar de poner un nombre fijo, pones <code>{{contact.name}}</code>. Chatwoot va a reemplazar esto por el nombre real de cada contacto al ejecutar la campaña.</p>
+
+  <div class="callout warn">
+    <div class="ic">!</div>
+    <div class="body">
+      <p><b>Si la variable Liquid resuelve a vacío</b> (ej: un contacto no tiene nombre cargado), Chatwoot <b>se salta ese contacto</b> y lo registra en el log de errores. No queda mensaje degradado tipo "Hola , bienvenido". Esto protege la calidad del envío.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="sec-7-5">7.5 Casos de uso típicos en Niko</h3>
+
+  <table>
+    <thead>
+      <tr><th>Caso</th><th>Template</th><th>Variables Liquid sugeridas</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Anuncio del canal a clientes existentes</b></td>
+        <td><code>notificacion_canal_atencioncliente</code></td>
+        <td><code>{{1}}</code> = <code>{{contact.name}}</code></td>
+      </tr>
+      <tr>
+        <td><b>Recordatorio limpieza paneles (región X, temporada Y)</b></td>
+        <td><code>cs_apx_visita_mantenimiento</code></td>
+        <td><code>{{1}}</code> = <code>{{contact.name}}</code>, resto fijo (mismo servicio, mismas fechas/horas)</td>
+      </tr>
+      <tr>
+        <td><b>Aviso CFE a clientes en un trámite común</b></td>
+        <td><code>cs_aviso_proceso_interconexion</code></td>
+        <td><code>{{1}}</code> = <code>{{contact.name}}</code>, <code>{{2}}</code> = texto fijo</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub" id="sec-7-6">7.6 Cómo monitorear la ejecución</h3>
+  <ul>
+    <li>Después de crear, la campaña aparece en la lista de <b>One off</b> con estado <b>Pending / En cola</b>, <b>In progress</b> o <b>Completed</b>.</li>
+    <li>Click en una campaña para ver: total de contactos, enviados, fallidos, y el log con motivo de cada fallo (ej: "phone inválido", "variable Liquid vacía").</li>
+    <li>Las conversaciones que se generen vas a verlas en el inbox normal. Cuando un cliente responda, te llegará a ti (o al agente que coordinó la campaña).</li>
+  </ul>
+
+  <h3 class="sub" id="sec-7-7">7.7 Costos y reglas de oro</h3>
+  <ul>
+    <li>💰 <b>Cada mensaje cuesta</b>. Una campaña de 100 contactos = 100 mensajes facturados por Meta. Confirma con Federico antes de lanzar campañas grandes.</li>
+    <li>⏰ <b>Programa fuera de horario chico</b> (8 AM-6 PM en hora local del cliente). Mandar a las 11 PM molesta.</li>
+    <li>🎯 <b>Audiencia bien filtrada</b>: mejor 50 contactos correctos que 500 con teléfonos malos.</li>
+    <li>🧪 <b>Prueba con audiencia pequeña primero</b>: crea una label test con 3-5 contactos tuyos / de Niko y manda la campaña ahí antes de la grande.</li>
+    <li>📞 <b>Anticipa el rebote</b>: si lanzas 100 mensajes y el 20% responde, vas a tener 20 conversaciones abiertas casi simultáneas. Coordina con el equipo para atenderlas.</li>
+  </ul>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 8 — Outbound proactivo -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-8"><span class="num">08</span>Outbound proactivo · qué NO mandar manual</h2>
+
+  <p class="sec-intro">El bot le manda <b>14 mensajes automáticos</b> al cliente a lo largo del ciclo de vida, disparados por eventos de HubSpot. Tu rol no es operar esto manualmente — es saber qué sale automático para <b>no duplicar</b> mensajes con tus templates reactivos.</p>
+
+  <h3 class="sub" id="sec-8-1">8.1 Los 14 eventos automáticos</h3>
+
+  <table>
+    <thead>
+      <tr><th>Evento</th><th>Cuándo se dispara</th><th>Template Meta</th><th>Equipo responsable</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>A · Closed Won</b></td><td>Deal mueve a <code>1.21 Revisión Customer</code></td><td><code>niko_bienvenida_closed_won</code></td><td>Ventas</td></tr>
+      <tr><td><b>B1 · VTD agendada</b></td><td>Se llena <code>fecha_de_vtd</code></td><td><code>niko_vtd_agendada</code></td><td>Live-ops</td></tr>
+      <tr><td><b>B2 · Recordatorio VTD 1d</b></td><td>Cron diario, busca VTDs del día siguiente</td><td><code>niko_recordatorio_vtd_1d</code></td><td>Live-ops</td></tr>
+      <tr><td><b>B3 · Entrada planeación</b></td><td>Deal mueve a <code>1.34 Cotización y orden de servicio</code></td><td><code>niko_planeacion_install_aviso</code></td><td>Planeación</td></tr>
+      <tr><td><b>B4 · Fecha instalación</b></td><td>Se llenan <code>fecha_de_instalacion__</code> + <code>hora_de_instalacion_programada</code></td><td><code>niko_install_programada</code></td><td>Planeación</td></tr>
+      <tr><td><b>B5 · Recordatorio install 3d</b></td><td>Cron diario, busca instalaciones a 3 días</td><td><code>niko_install_recordatorio_3d</code></td><td>Planeación</td></tr>
+      <tr><td><b>B6 · Recordatorio install 24h</b></td><td>Cron diario, busca instalaciones a 24h</td><td><code>niko_install_recordatorio_24h</code></td><td>Planeación</td></tr>
+      <tr><td><b>B7 · Inicio de obra</b></td><td>Se llena <code>fecha_de_inicio_de_obra</code></td><td><code>niko_fecha_inicio_obra</code></td><td>Construcción</td></tr>
+      <tr><td><b>B8 · Comisionamiento</b></td><td>Deal mueve a <code>1.38 Comisionamiento</code></td><td><code>niko_comisionamiento</code></td><td>Construcción</td></tr>
+      <tr><td><b>B9 · Fin de obra</b></td><td>Se llena <code>fecha_de_fin_de_obra</code></td><td><code>niko_install_terminada</code></td><td>Construcción</td></tr>
+      <tr><td><b>B10 · Pagar instalación</b></td><td>Deal mueve a <code>1.40 Pagar instalacion</code></td><td><code>niko_auditoria_completada</code></td><td>QA</td></tr>
+      <tr><td><b>B11 · Sitio IX instalado</b></td><td>NocoDB <code>Proceso CS</code> = "Handover digital al cliente"</td><td><code>niko_sitio_ix_instalado</code></td><td>Customer Support</td></tr>
+      <tr><td><b>B12 · Close Monitoring</b></td><td>NocoDB <code>Proceso CS</code> = "Close Monitoring"</td><td><code>niko_estabilizacion</code></td><td>APX</td></tr>
+      <tr><td><b>B13 · Established client</b></td><td>NocoDB <code>Proceso CS</code> = "Established client"</td><td><code>niko_produccion</code></td><td>APX</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub" id="sec-8-2">8.2 Cómo distinguirlos de tus mensajes</h3>
+  <ul>
+    <li><b>Todos los outbound automáticos arrancan con templates `niko_*`</b>. Los tuyos (los que tú envías manual) son `cs_*` o `seguimiento_caso_soporte` o `notificacion_canal_atencioncliente`.</li>
+    <li>En Chatwoot, cuando un evento automático crea una conversación, el bot deja una <b>nota privada</b> indicando qué evento se disparó (ej: <i>"Outbound disparado: B4 — Fecha instalación programada"</i>).</li>
+    <li>Si ves una conversación abierta sin tu intervención previa, primero lee la nota privada para entender qué pasó antes de responderle al cliente.</li>
+  </ul>
+
+  <h3 class="sub" id="sec-8-3">8.3 Cuándo NO mandar template reactivo manualmente</h3>
+  <ul>
+    <li>❌ <b>No mandes</b> <code>cs_programar_fechas_vtd</code> si el bot ya disparó B1 (VTD agendada) — el cliente ya recibió la confirmación.</li>
+    <li>❌ <b>No mandes</b> <code>cs_enviar_orden_de_construccion</code> si el deal aún está antes del stage <code>1.34</code> (planeación) — coordínalo con Planeación primero.</li>
+    <li>❌ <b>No mandes</b> <code>cs_aviso_proceso_interconexion</code> mientras el bot esté en medio del flujo de Closed Won con el cliente (los primeros 6 turnos donde pide datos).</li>
+    <li>✅ <b>Sí mandes</b> templates reactivos cuando: caso de soporte específico, coordinación de fechas específicas con un cliente individual, o respuesta a un escalamiento que requirió coordinación interna.</li>
+  </ul>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 9 — Flujo de ejemplo -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-9"><span class="num">09</span>Flujo de ejemplo · paso a paso</h2>
+
+  <p class="sec-intro">Caso real de inicio a fin para que veas cómo se conectan las 3 herramientas. Cliente reporta monitor offline, escalas a APX, lo resuelves en 3 días.</p>
+
+  <h4 class="minisub">Lunes 9:30 AM · El cliente escribe</h4>
+  <p>Juan manda WhatsApp: <i>"mi monitor no tiene señal desde ayer"</i>.</p>
+
+  <ol class="steps">
+    <li><b>9:30:15</b> · Bot recibe el mensaje, identifica al cliente por su teléfono en HubSpot, busca en la base de conocimiento.</li>
+    <li><b>9:30:45</b> · Bot responde: <i>"Hola Juan. Entiendo que tu monitor no tiene señal. La mayoría de nuestros sistemas se conectan por SIM propia del equipo, no por el WiFi de tu casa. Voy a crear un ticket para que el equipo técnico revise el estado de tu SIM. Te contactamos en un plazo máximo de 24 horas hábiles."</i></li>
+    <li><b>9:30:46</b> · Bot crea ticket en NocoDB con estado <code>Atendido por CS</code>, tipo "Monitor fuera de línea", razón "Monitor Fuera de línea".</li>
+    <li><b>9:30:47</b> · Bot manda alerta a <code>#tickets-customer</code> en Slack con @mención a ti.</li>
+    <li><b>9:30:48</b> · Bot pasa la conversación de pending a open y te la asigna en Chatwoot.</li>
+  </ol>
+
+  <h4 class="minisub">Tu turno · antes de 11:00 AM idealmente</h4>
+  <ol class="steps">
+    <li>Ves la notificación de Slack. Click en el link → se abre Chatwoot.</li>
+    <li>Lees la nota privada: tienes nombre del cliente, deal, RPU, dirección.</li>
+    <li>Abres NocoDB en otra pestaña. Vista <b>Tickets de soporte [tu nombre]</b> → ves el ticket nuevo.</li>
+    <li>Pones <b>Fecha estimada de resolución</b>: viernes de esta semana (4 días hábiles).</li>
+    <li>Le escribes al cliente en Chatwoot: <i>"Hola Juan, soy Luisen del equipo de Niko. Ya recibí tu caso. Estoy revisando el estado de tu SIM con el equipo técnico, te actualizo el miércoles como máximo."</i></li>
+    <li>Agregas nota en NocoDB: <code>[2026-05-19] Primer contacto con cliente. Escalado a APX para revisión de SIM.</code></li>
+    <li>Cambias el estado del ticket a <code>Escalado internamente</code>. Llenas: Área = "Asset Performance Experience (APX)", Quién lo escala = "Luisen", Escalado por = tú.</li>
+    <li>Le pasas el caso a la persona de APX por Slack directo.</li>
+  </ol>
+
+  <h4 class="minisub">Miércoles · respuesta de APX</h4>
+  <ol class="steps">
+    <li>APX te confirma que reactivaron la SIM.</li>
+    <li>Le escribes al cliente en Chatwoot: <i>"Juan, ya reactivamos la SIM de tu sistema. Me confirmas si ya ves el monitor conectado?"</i></li>
+    <li>Cliente responde: <i>"Sí, ya prendió, muchas gracias"</i>.</li>
+    <li>Le respondes: <i>"Excelente. Hay algo más en lo que te pueda ayudar?"</i></li>
+    <li>Cliente: <i>"No, todo bien"</i>.</li>
+    <li>Le mandas cierre: <i>"Perfecto, que tengas un excelente día."</i></li>
+    <li>Dale <span class="btn-label">Resolve<span class="es">Resolver</span></span> en Chatwoot.</li>
+    <li>En NocoDB: cambia estado a <code>Ticket resuelto</code>. Agrega nota: <code>[2026-05-21] APX reactivó SIM. Cliente confirmó monitor conectado. Cierro.</code></li>
+    <li>El cliente recibe encuesta CSAT en WhatsApp automáticamente.</li>
+  </ol>
+
+  <div class="callout success">
+    <div class="ic">✓</div>
+    <div class="body">
+      <p><b>Caso resuelto en 3 días.</b> En NocoDB queda registrado el flujo completo: quién lo trabajó, a quién se escaló, cuándo se resolvió, y el CSAT del cliente.</p>
+    </div>
+  </div>
+
+  <h4 class="minisub">Variante: la ventana de 24h se venció</h4>
+  <p>¿Qué pasa si entre el lunes y el miércoles el cliente no escribió nada, y vos quieres avisarle el miércoles que la SIM se reactivó?</p>
+
+  <ol class="steps">
+    <li>Al intentar escribir en Chatwoot, vas a ver la barra <b>gris bloqueada</b> con mensaje "Session expired".</li>
+    <li>Mandas el template <a href="#tpl-seguimiento_caso_soporte"><code>seguimiento_caso_soporte</code></a> con <code>{{1}}</code> = <code>Juan</code>, <code>{{2}}</code> = <code>247</code> (Caso # de NocoDB).</li>
+    <li>El cliente recibe el template, da click en "Aceptar". La ventana de 24h se reactiva.</li>
+    <li>Ahora sí, le escribes el mensaje real con <span class="btn-label">Reply<span class="es">Responder</span></span>: <i>"Juan, ya reactivamos la SIM..."</i></li>
+  </ol>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 10 — FAQs -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-10"><span class="num">10</span>FAQs</h2>
+
+  <h3 class="sub">El bot no le respondió al cliente.</h3>
+  <p>Revisa en qué estado está la conversación en Chatwoot. Si está en <b>open / abierto</b>, el bot ya no responde (ese es tu turno). Si está en <b>pending / pendiente</b> y pasaron más de 2 minutos sin respuesta, avísale a Federico.</p>
+
+  <h3 class="sub">No recibí alerta de Slack pero el ticket ya está en NocoDB.</h3>
+  <p>Probablemente el deal en HubSpot no tiene CS Owner asignado, o el CS Owner no está mapeado a un usuario de Slack. Avísale a Federico.</p>
+
+  <h3 class="sub">El ticket en NocoDB no tiene deal_id.</h3>
+  <p>El cliente nos escribió desde un número que no tenemos registrado. Llena manualmente la columna <code>clients</code> buscando el deal correcto.</p>
+
+  <h3 class="sub">Un cliente me escribió por un canal que no es WhatsApp.</h3>
+  <p>Usa el formulario <b>Open a ticket for Customer Success</b> en NocoDB para crear el ticket manual.</p>
+
+  <h3 class="sub">El cliente dice que no recibió el CSAT.</h3>
+  <p>WhatsApp a veces tarda hasta 10 minutos en entregarlo. Si pasó más de media hora, avisa a Federico.</p>
+
+  <h3 class="sub">Tengo un ticket en 💀 ATRASADO.</h3>
+  <p>Actualiza la nota explicando por qué se retrasó, mueve la fecha estimada si todavía no podes resolverlo, y avísale al cliente por WhatsApp que necesitas más tiempo. No dejes tickets atrasados sin explicación.</p>
+
+  <h3 class="sub">Un cliente pide hablar con gerente o quiere queja formal.</h3>
+  <p>Escalas a <b>Legal</b> o a <b>Federico</b> dependiendo del tipo de queja. Estado <code>Escalado internamente</code>, llena los campos de escalamiento y pásalo por Slack directo.</p>
+
+  <h3 class="sub">Quiero mandar un template pero no aparece en la lista.</h3>
+  <p>Chatwoot sincroniza templates aprobados de Meta cada ~1 hora. Si acaban de aprobarte uno, espera un poco. Si lleva más de 1 día y sigue sin aparecer, avisa a Federico (a veces hay que forzar el sync).</p>
+
+  <h3 class="sub">Lancé una campaña y el conteo de fallidos es alto.</h3>
+  <p>Click en la campaña para ver el log detallado. Los motivos más comunes son: teléfono inválido, variable Liquid vacía (contacto sin nombre), o cliente bloqueó el número. Si el % de fallidos supera el 15%, revisa la audiencia antes de la próxima campaña.</p>
+
+  <h3 class="sub">El cliente respondió a una campaña masiva. ¿Quién atiende?</h3>
+  <p>Por defecto la conversación queda <b>Unassigned / Sin asignar</b>. Coordina con tu equipo quién toma cada respuesta. Si tú lanzaste la campaña, lo más limpio es que tú las atiendas.</p>
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 11 — Contactos & reglas -->
+  <!-- ========================================= -->
+  <h2 class="sec" id="sec-11"><span class="num">11</span>Contactos &amp; reglas de oro</h2>
+
+  <h3 class="sub">Equipo</h3>
+  <table>
+    <thead>
+      <tr><th>Persona</th><th>Rol</th><th>Slack</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Federico Velez</b></td><td>Admin del bot y los sistemas</td><td>@Federico Velez</td><td>federico.velez@niko.mx</td></tr>
+      <tr><td><b>Luisen Moro</b></td><td>Customer Success general</td><td>@Luisen Moro</td><td>luisen@niko.mx</td></tr>
+      <tr><td><b>Sergio Padilla</b></td><td>Cobranzas (asignación manual)</td><td>@Sergio Padilla</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Canales de Slack</h3>
+  <ul>
+    <li><code>#tickets-customer</code> · canal default de alertas. <b>Obligatorio para todos.</b></li>
+    <li>Canales por cliente · si eres CS Owner de un cliente con canal dedicado, Federico te agrega.</li>
+  </ul>
+
+  <h3 class="sub">Teléfonos</h3>
+  <ul>
+    <li><b>Canal centralizado de Niko (clientes):</b> +52 56 2541 4783</li>
+    <li><b>Atención prioritaria Niko (emergencia eléctrica, dale al cliente después del 911):</b> +52 55 3511 9235</li>
+  </ul>
+
+  <h3 class="sub">Reglas de oro · 30 segundos</h3>
+  <ol>
+    <li>✅ Todo caso que atiendas tiene ticket en NocoDB con <b>Fecha estimada de resolución</b>.</li>
+    <li>✅ Responde al cliente en Chatwoot dentro de <b>2 horas hábiles</b> después de la alerta de Slack (15 min si es 🚨).</li>
+    <li>✅ <b>Nunca</b> pongas una conversación de open a pending manual.</li>
+    <li>✅ <b>Lee la nota privada</b> antes de responder.</li>
+    <li>✅ Antes de cerrar, pregunta "¿hay algo más?".</li>
+    <li>✅ Si no puedes resolver, <b>escala con fecha y nombre</b>.</li>
+    <li>✅ Tickets en 💀 ATRASADO son lo primero del día.</li>
+    <li>✅ Templates: revisa variables 2 veces antes de Send.</li>
+    <li>✅ Campañas masivas: prueba con audiencia chica primero.</li>
+    <li>✅ Si dudas, pregúntale a Federico antes de hacer algo irreversible.</li>
+  </ol>
+
+  <div class="callout success" style="margin-top:40px">
+    <div class="ic">✓</div>
+    <div class="body">
+      <p>Si detectas algo en esta guía que no está claro o cambió en el sistema, avísale a Federico para actualizarla.</p>
+    </div>
+  </div>
+
+</div>
+</main>
+
+</div>
+</body>
+</html>
